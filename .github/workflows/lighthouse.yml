@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Static site: no install or build step, Lighthouse serves the repo root directly
       - name: Run Lighthouse CI
