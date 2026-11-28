@@ -4,8 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alpe — independent game studio</title>
-  <meta name="description" content="Alpe is an indie game studio. First game in the works.">
+  <meta name="description" content="Alpe is an indie game studio based in Italy. First game in the works.">
   <link rel="canonical" href="https://alpe.games/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://alpe.games/#organization",
+        "name": "Alpe",
+        "alternateName": "alpe games",
+        "url": "https://alpe.games/",
+        "logo": "https://alpe.games/icon-512.png",
+        "description": "Indie game studio based in Italy.",
+        "email": "hello@alpe.games",
+        "address": { "@type": "PostalAddress", "addressCountry": "IT" },
+        "sameAs": ["https://x.com/alpegames"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://alpe.games/#website",
+        "name": "Alpe",
+        "alternateName": ["alpe games", "alpe.games"],
+        "url": "https://alpe.games/",
+        "publisher": { "@id": "https://alpe.games/#organization" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -18,7 +46,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpe">
   <meta property="og:title" content="Alpe — independent game studio">
-  <meta property="og:description" content="Indie game studio. First game in the works.">
+  <meta property="og:description" content="Indie game studio based in Italy. First game in the works.">
   <meta property="og:url" content="https://alpe.games/">
   <meta property="og:image" content="https://alpe.games/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -182,6 +210,23 @@
       to   { opacity: 1; transform: none; }
     }
 
+    .nowrap { white-space: nowrap; }
+    .flag {
+      display: inline-block;
+      width: 1.35em;
+      height: 0.9em;
+      margin-left: 0.4em;
+      vertical-align: -0.1em;
+      transform-origin: 0 50%;
+      animation: flag-in 0.9s cubic-bezier(.34, 1.56, .64, 1) 2.9s both;
+    }
+    .flag-edge { fill: none; stroke: var(--ink); stroke-opacity: 0.18; stroke-width: 0.8; }
+    @keyframes flag-in {
+      0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+      60%  { opacity: 1; transform: scale(1.08) rotate(4deg); }
+      100% { opacity: 1; transform: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
       .shine, .anim { display: none; }
@@ -242,7 +287,25 @@
       <span class="w2" aria-hidden="true"><span style="--i:5">g</span><span style="--i:6">a</span><span style="--i:7">m</span><span style="--i:8">e</span><span style="--i:9">s</span></span>
     </h1>
 
-    <p class="tagline fade-up">Indie game studio.<br>First game in the works.</p>
+    <p class="tagline fade-up">Indie game studio <span class="nowrap">based in Italy<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+        <defs>
+          <clipPath id="flag-cloth"><path d="M0 2.2 C5 0.2 10 0.2 15 2.2 S25 4.2 30 2.2 V17.8 C25 19.8 20 19.8 15 17.8 S5 15.8 0 17.8 Z"/></clipPath>
+          <linearGradient id="flag-folds" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+            <stop offset="0.25" stop-color="#000" stop-opacity="0.10"/>
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/>
+            <stop offset="0.75" stop-color="#000" stop-opacity="0.10"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#flag-cloth)">
+          <rect width="10" height="20" fill="#009246"/>
+          <rect x="10" width="10" height="20" fill="#F7F7F5"/>
+          <rect x="20" width="10" height="20" fill="#CE2B37"/>
+          <rect width="30" height="20" fill="url(#flag-folds)"/>
+        </g>
+        <path class="flag-edge" d="M0 2.2 C5 0.2 10 0.2 15 2.2 S25 4.2 30 2.2 V17.8 C25 19.8 20 19.8 15 17.8 S5 15.8 0 17.8 Z"/>
+      </svg></span><br>First game in the works.</p>
 
     <ul class="links fade-up">
       <li><a class="primary" href="https://x.com/alpegames" rel="me noopener">Follow on X</a></li>

@@ -4,7 +4,7 @@ Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode. On load the logo assembles itself (pure CSS/SVG, about 3 seconds); visitors with "reduce motion" turned on see the final page straight away |
+| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode. On load the logo assembles itself (pure CSS/SVG, about 3 seconds); visitors with "reduce motion" turned on see the final page straight away. The head carries Organization and WebSite structured data (JSON-LD) so Google can tell Alpe apart from other "Alpe" results |
 | `fonts/` | Inter variable font, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
@@ -34,4 +34,5 @@ Within a few minutes Vercel marks both domains as valid and issues the HTTPS cer
 ## Check
 
 - https://alpe.games loads, https://www.alpe.games redirects to it.
+- Run https://alpe.games through Google's Rich Results Test: it should detect the Organization data with no errors.
 - Paste the URL in a post draft on X: the preview card shows `og-image.png`. If it doesn't, check it with any Open Graph preview tool.
