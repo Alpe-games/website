@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- GAME NAME: working title, undecided. To rename, replace every "Feared or Loved" in this file and og-image alt. -->
-  <title>Feared or Loved — a boss rush by Alpe</title>
-  <meta name="description" content="A boss rush with MOBA-style ability kits. 6–8 hand-crafted bosses, a bard who sings your rise from nobody to legend, and your last hero returns as your next boss.">
+  <!-- GAME NAME: undecided, so the page has none. When there is one: set GAME_NAME in the script and add it to <title> and og:title. -->
+  <title>A boss rush by Alpe — skip the grind, fight the legend</title>
+  <meta name="description" content="A boss rush with MOBA-style ability kits. 6–8 hand-crafted bosses, a bard who sings your rise from nobody to legend, and your last hero returns as a secret boss.">
   <link rel="canonical" href="https://alpe.games/legend">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -19,13 +19,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpe">
-  <meta property="og:title" content="Feared or Loved — a boss rush by Alpe">
+  <meta property="og:title" content="A boss rush by Alpe — skip the grind, fight the legend">
   <meta property="og:description" content="Skip the grind. Live only the battles that made you a legend. MOBA-style kits against hand-crafted bosses.">
   <meta property="og:url" content="https://alpe.games/legend">
   <meta property="og:image" content="https://alpe.games/legend/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Feared or Loved, a boss rush by Alpe">
+  <meta property="og:image:alt" content="A boss rush by Alpe: skip the grind, live only the battles that made you a legend">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@alpegames">
 
@@ -79,8 +79,9 @@
 
     main { padding: 1.5rem 0 3rem; }
     .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    h1 { margin-top: 0.5rem; font-size: clamp(2.4rem, 8vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 750; }
-    .hook { margin-top: 1rem; font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; min-height: 2.7em; }
+    #game-name::after { content: " · "; }
+    h1 { margin-top: 0.6rem; font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 750; text-wrap: balance; }
+    .pitch { margin-top: 1rem; font-size: clamp(1.05rem, 2.6vw, 1.2rem); color: var(--muted); max-width: 36rem; }
 
     /* Gameplay slot: 16:9, reserved so nothing shifts when the clip lands */
     .media {
@@ -153,10 +154,10 @@
 
   <main>
     <div class="wrap">
-      <p class="eyebrow">Boss rush · in development</p>
-      <h1>Feared or Loved</h1>
+      <p class="eyebrow"><span id="game-name" hidden></span>A boss rush · in development</p>
       <!-- Headline matches the Reddit hook the visitor came from (utm_content), see the script below -->
-      <p class="hook" id="hook">Skip the grind. Live only the battles that made you a legend.</p>
+      <h1 id="hook">Skip the grind. Live only the battles that made you a legend.</h1>
+      <p class="pitch">Every boss is a chapter of your legend, fought with a MOBA kit of skillshots, cooldowns and patterns to read.</p>
 
       <!-- GAMEPLAY SLOT: replace the placeholder with
            <video autoplay muted loop playsinline poster="/legend/poster.jpg"><source src="/legend/gameplay.mp4" type="video/mp4"></video>
@@ -197,11 +198,11 @@
         </li>
         <li>
           <h3>A bard sings your story</h3>
-          <p>He narrates your rise from nobody to legend. He doesn't always tell the truth.</p>
+          <p>Between fights, his chronicle tells your rise from nobody to legend. He doesn't always tell the truth.</p>
         </li>
         <li>
           <h3>Your last hero comes back</h3>
-          <p>Feared or loved, the legend you built returns as the next boss you face.</p>
+          <p>From your second run on, your previous hero returns as a secret boss.</p>
         </li>
       </ul>
 
@@ -214,6 +215,7 @@
   <script>
   (function () {
     // ---- Config ----
+    var GAME_NAME = "";                   // undecided; set it to show it above the headline
     var KIT_FORM_ID = "FORM_ID";          // Kit form id (Albe to create)
     var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
     // utm_content value -> headline. Keys must match the links posted on Reddit.
@@ -238,6 +240,7 @@
       try { utm.utm_source = "ref:" + new URL(document.referrer).hostname; } catch (e) {}
     }
 
+    if (GAME_NAME) { var gn = document.getElementById("game-name"); gn.textContent = GAME_NAME; gn.hidden = false; }
     if (HOOKS[utm.utm_content]) document.getElementById("hook").textContent = HOOKS[utm.utm_content];
 
     var form = document.getElementById("signup");
