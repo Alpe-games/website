@@ -1,0 +1,36 @@
+# alpe.games
+
+Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no build step, no dependencies.
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode |
+| `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
+| `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |
+
+## Deploy on Vercel
+
+1. In Vercel: **Add New → Project**, import `alpegames/website`. Framework preset: **Other**. No build command, no output directory. Deploy.
+2. In the project: **Settings → Domains**, add `alpe.games`. Add `www.alpe.games` too and set it to redirect to `alpe.games`.
+3. Vercel will show "Invalid Configuration" for both: that's expected, because DNS lives on Cloudflare. Copy the values from each domain card.
+
+## DNS on Cloudflare
+
+In Cloudflare → `alpe.games` → **DNS → Records**, add:
+
+| Type | Name | Content | Proxy status |
+| --- | --- | --- | --- |
+| A | `@` | `76.76.21.21` (or the value on Vercel's domain card) | **DNS only** (grey cloud) |
+| CNAME | `www` | the value on Vercel's `www` domain card (e.g. `cname.vercel-dns.com`) | **DNS only** (grey cloud) |
+
+- Keep the proxy **off**. The orange cloud blocks Vercel's verification and can cause redirect loops.
+- Don't touch the MX and TXT records created by Email Routing: they keep `hello@alpe.games` working.
+- If there is an old A or AAAA record on `@`, delete it first.
+
+Within a few minutes Vercel marks both domains as valid and issues the HTTPS certificate. From then on, every push to `main` goes live automatically.
+
+## Check
+
+- https://alpe.games loads, https://www.alpe.games redirects to it.
+- Paste the URL in a post draft on X: the preview card shows `og-image.png`. If it doesn't, check it with any Open Graph preview tool.

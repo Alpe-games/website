@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="117 150 790 723">
+  <style>
+    .ink { fill: #13223F; }
+    .peak { fill: #D4A03C; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #F4F1EA; }
+      .peak { fill: #E0A84B; }
+    }
+  </style>
+  <path class="ink" fill-rule="evenodd" d="M512 170 L137 853 L887 853 Z M512 300.9 L402.7 500 L621.3 500 Z M368.1 563 L655.9 563 L815.1 853 L208.9 853 Z"/>
+  <polygon class="ink" points="512,626.1 305.8,853 718.2,853"/>
+  <polygon class="peak" points="348.5,853 424.2,766.4 473,738.3 509.6,779.8 546.2,735.9 599.8,766.4 675.5,853"/>
+</svg>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpe — independent game studio</title>
+  <meta name="description" content="Alpe is a tiny independent game studio. Our first game is in the works.">
+  <link rel="canonical" href="https://alpe.games/">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13223F" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alpe">
+  <meta property="og:title" content="Alpe — independent game studio">
+  <meta property="og:description" content="A tiny independent game studio. Our first game is in the works.">
+  <meta property="og:url" content="https://alpe.games/">
+  <meta property="og:image" content="https://alpe.games/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Alpe logo, a letter A shaped like a mountain with a gold peak">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@alpegames">
+
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --ink: #13223F;
+      --accent: #D4A03C;
+      --muted: #4A5670;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13223F;
+        --ink: #F4F1EA;
+        --accent: #E0A84B;
+        --muted: #A9B2C4;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .logo { width: clamp(120px, 28vw, 200px); height: auto; }
+    .logo .ink { fill: var(--ink); }
+    .logo .peak { fill: var(--accent); }
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .tagline {
+      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      list-style: none;
+      padding: 0;
+    }
+    .links a {
+      display: inline-block;
+      padding: 0.7rem 1.2rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .links a:hover, .links a:focus-visible {
+      background: var(--ink);
+      color: var(--bg);
+      outline: none;
+    }
+    .links a.primary { background: var(--accent); border-color: var(--accent); color: #13223F; }
+    .links a.primary:hover, .links a.primary:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="logo" viewBox="117 150 790 723" role="img" aria-labelledby="logo-title">
+      <title id="logo-title">Alpe logo</title>
+      <path class="ink" fill-rule="evenodd" d="M512 170 L137 853 L887 853 Z M512 300.9 L402.7 500 L621.3 500 Z M368.1 563 L655.9 563 L815.1 853 L208.9 853 Z"/>
+      <polygon class="ink" points="512,626.1 305.8,853 718.2,853"/>
+      <polygon class="peak" points="348.5,853 424.2,766.4 473,738.3 509.6,779.8 546.2,735.9 599.8,766.4 675.5,853"/>
+    </svg>
+    <h1>alpe</h1>
+    <p class="tagline">A tiny independent game studio.<br>Our first game is in the works.</p>
+    <ul class="links">
+      <li><a class="primary" href="https://x.com/alpegames" rel="me noopener">Follow on X</a></li>
+      <li><a href="mailto:hello@alpe.games">hello@alpe.games</a></li>
+    </ul>
+  </main>
+  <footer>© 2026 Alpe</footer>
+</body>
+</html>
