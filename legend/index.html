@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GAME NAME: working title, undecided. To rename, replace every "Feared or Loved" in this file and og-image alt. -->
+  <title>Feared or Loved — a boss rush by Alpe</title>
+  <meta name="description" content="A boss rush with MOBA-style ability kits. 6–8 hand-crafted bosses, a bard who sings your rise from nobody to legend, and your last hero returns as your next boss.">
+  <link rel="canonical" href="https://alpe.games/legend">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13223F" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alpe">
+  <meta property="og:title" content="Feared or Loved — a boss rush by Alpe">
+  <meta property="og:description" content="Skip the grind. Live only the battles that made you a legend. MOBA-style kits against hand-crafted bosses.">
+  <meta property="og:url" content="https://alpe.games/legend">
+  <meta property="og:image" content="https://alpe.games/legend/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Feared or Loved, a boss rush by Alpe">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@alpegames">
+
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("/fonts/inter-latin-wght.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #F4F1EA;
+      --surface: #EAE5DA;
+      --ink: #13223F;
+      --accent: #D4A03C;
+      --muted: #4A5670;
+      --line: rgba(19, 34, 63, 0.14);
+      --error: #9B2C2C;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13223F;
+        --surface: #1B2D50;
+        --ink: #F4F1EA;
+        --accent: #E0A84B;
+        --muted: #A9B2C4;
+        --line: rgba(244, 241, 234, 0.16);
+        --error: #F2A7A7;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+
+    header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .studio { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; letter-spacing: -0.02em; }
+    .studio img { width: 28px; height: 26px; }
+    .studio span { font-weight: 350; color: var(--muted); }
+
+    main { padding: 1.5rem 0 3rem; }
+    .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin-top: 0.5rem; font-size: clamp(2.4rem, 8vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 750; }
+    .hook { margin-top: 1rem; font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; min-height: 2.7em; }
+
+    /* Gameplay slot: 16:9, reserved so nothing shifts when the clip lands */
+    .media {
+      position: relative;
+      margin-top: 1.75rem;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 0.95rem; padding: 1rem; }
+    .placeholder svg { width: 56px; height: 52px; margin: 0 auto 0.6rem; display: block; opacity: 0.55; }
+
+    .signup { margin-top: 2rem; }
+    .signup h2 { font-size: 1.15rem; letter-spacing: -0.01em; }
+    .signup p.sub { margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+    form { margin-top: 0.9rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    input[type="email"] {
+      flex: 1 1 15rem;
+      min-width: 0;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    input[type="email"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--ink); }
+    button {
+      flex: 0 0 auto;
+      font: inherit;
+      font-weight: 650;
+      font-size: 1rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: #13223F;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    button:hover, button:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); outline: none; }
+    button[disabled] { opacity: 0.6; cursor: progress; }
+    .fine { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+    .status { margin-top: 0.75rem; font-weight: 600; min-height: 1.5em; }
+    .status.err { color: var(--error); }
+
+    .features { margin-top: 2.75rem; display: grid; gap: 1.25rem; padding: 0; list-style: none; }
+    @media (min-width: 40rem) { .features { grid-template-columns: 1fr 1fr; } }
+    .features li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+    .features h3 { font-size: 1rem; letter-spacing: -0.01em; }
+    .features p { margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+
+    .follow { margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; }
+    .follow a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+
+    footer { padding: 1.5rem 1rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="studio" href="/"><img src="/favicon.svg" alt="" width="28" height="26">alpe <span>games</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="eyebrow">Boss rush · in development</p>
+      <h1>Feared or Loved</h1>
+      <!-- Headline matches the Reddit hook the visitor came from (utm_content), see the script below -->
+      <p class="hook" id="hook">Skip the grind. Live only the battles that made you a legend.</p>
+
+      <!-- GAMEPLAY SLOT: replace the placeholder with
+           <video autoplay muted loop playsinline poster="/legend/poster.jpg"><source src="/legend/gameplay.mp4" type="video/mp4"></video>
+           Use MP4/WebM, not GIF: a GIF is 5–10x heavier and would cost Lighthouse performance. -->
+      <div class="media">
+        <div class="placeholder">
+          <div>
+            <svg viewBox="117 150 790 723" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M512 170 L137 853 L887 853 Z M512 300.9 L402.7 500 L621.3 500 Z M368.1 563 L655.9 563 L815.1 853 L208.9 853 Z"/></svg>
+            Gameplay footage coming soon
+          </div>
+        </div>
+      </div>
+
+      <section class="signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">Get the demo first</h2>
+        <p class="sub">One email when the playtest opens. Nothing else.</p>
+        <!-- NEWSLETTER: Kit (ConvertKit) form. Set FORM_ID in the action URL and in the script below. -->
+        <form id="signup" action="https://app.kit.com/forms/FORM_ID/subscriptions" method="post">
+          <label class="sr" for="email">Email address</label>
+          <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+          <input type="hidden" name="fields[utm_source]">
+          <input type="hidden" name="fields[utm_campaign]">
+          <input type="hidden" name="fields[utm_content]">
+          <button type="submit">Notify me</button>
+        </form>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="fine">Your email is stored with Kit, our newsletter provider, only to send game news. Unsubscribe with one click.</p>
+      </section>
+
+      <ul class="features">
+        <li>
+          <h3>Only the legendary fights</h3>
+          <p>6–8 hand-crafted bosses. No trash mobs, no grind between them.</p>
+        </li>
+        <li>
+          <h3>A MOBA kit in your hands</h3>
+          <p>Four abilities and a passive. Skillshots you have to land, cooldowns you have to respect.</p>
+        </li>
+        <li>
+          <h3>A bard sings your story</h3>
+          <p>He narrates your rise from nobody to legend. He doesn't always tell the truth.</p>
+        </li>
+        <li>
+          <h3>Your last hero comes back</h3>
+          <p>Feared or loved, the legend you built returns as the next boss you face.</p>
+        </li>
+      </ul>
+
+      <p class="follow">Follow development on <a href="https://x.com/alpegames" rel="noopener">X</a> and <a href="https://bsky.app/profile/alpe.games" rel="noopener">Bluesky</a>.</p>
+    </div>
+  </main>
+
+  <footer>© 2026 <a href="/">Alpe</a></footer>
+
+  <script>
+  (function () {
+    // ---- Config ----
+    var KIT_FORM_ID = "FORM_ID";          // Kit form id (Albe to create)
+    var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
+    // utm_content value -> headline. Keys must match the links posted on Reddit.
+    var HOOKS = {
+      "skip-grind": "Skip the grind. Live only the battles that made you a legend.",
+      "moba-souls": "MOBA kits vs Souls bosses.",
+      "last-hero":  "Your last hero becomes your next boss."
+    };
+
+    // ---- UTM capture: URL first, then what this tab saw earlier ----
+    var keys = ["utm_source", "utm_campaign", "utm_content"];
+    var params = new URLSearchParams(location.search);
+    var utm = {};
+    keys.forEach(function (k) {
+      var v = params.get(k);
+      try {
+        if (v) sessionStorage.setItem(k, v); else v = sessionStorage.getItem(k);
+      } catch (e) {}
+      utm[k] = (v || "").slice(0, 100);
+    });
+    if (!utm.utm_source && document.referrer) {
+      try { utm.utm_source = "ref:" + new URL(document.referrer).hostname; } catch (e) {}
+    }
+
+    if (HOOKS[utm.utm_content]) document.getElementById("hook").textContent = HOOKS[utm.utm_content];
+
+    var form = document.getElementById("signup");
+    keys.forEach(function (k) { form.elements["fields[" + k + "]"].value = utm[k] || "direct"; });
+
+    // ---- Analytics (cookieless). Loaded only once configured. ----
+    if (UMAMI_WEBSITE_ID) {
+      var s = document.createElement("script");
+      s.defer = true;
+      s.src = "https://cloud.umami.is/script.js";
+      s.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
+      document.head.appendChild(s);
+    }
+    function track(name, data) {
+      try { if (window.umami) window.umami.track(name, data); } catch (e) {}
+    }
+
+    // ---- Signup: fetch so the visitor stays on the page; plain POST is the no-JS fallback ----
+    var status = document.getElementById("status");
+    var button = form.querySelector("button");
+    form.addEventListener("submit", function (ev) {
+      if (KIT_FORM_ID === "FORM_ID") {
+        ev.preventDefault();
+        status.className = "status err";
+        status.textContent = "Signups open very soon. Please check back in a day.";
+        return;
+      }
+      ev.preventDefault();
+      button.disabled = true;
+      status.className = "status";
+      status.textContent = "Signing you up…";
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, b: b }; }); })
+        .then(function (res) {
+          if (!res.ok || (res.b.status && res.b.status !== "success")) throw new Error("signup");
+          status.textContent = "Almost done: check your inbox to confirm.";
+          form.reset();
+          keys.forEach(function (k) { form.elements["fields[" + k + "]"].value = utm[k] || "direct"; });
+          track("signup", { hook: utm.utm_content || "direct", source: utm.utm_source || "direct" });
+        })
+        .catch(function () {
+          status.className = "status err";
+          status.textContent = "Something went wrong. Please try again.";
+        })
+        .then(function () { button.disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>
