@@ -4,7 +4,8 @@ Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode |
+| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode. On load the logo assembles itself (pure CSS/SVG, about 3 seconds); visitors with "reduce motion" turned on see the final page straight away |
+| `fonts/` | Inter variable font, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
 | `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |
