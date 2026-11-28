@@ -10,6 +10,12 @@ Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
 | `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |
 
+## CI
+
+`.github/workflows/lighthouse.yml` runs Lighthouse (desktop, 3 runs) on every push and pull request to `main`, same setup as alpe.dev. It warns if performance, accessibility, best practices or SEO drop below 90; the report link appears in the job log.
+
+Lighthouse runs with reduced motion forced on, so it audits the finished page. Otherwise it would catch the intro animation halfway through and report false contrast failures on text that is still fading in.
+
 ## Deploy on Vercel
 
 1. In Vercel: **Add New → Project**, import `alpegames/website`. Framework preset: **Other**. No build command, no output directory. Deploy.
