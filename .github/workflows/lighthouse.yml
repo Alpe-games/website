@@ -8,8 +8,17 @@ on:
 
 jobs:
   lighthouse:
-    name: Lighthouse Audit
+    # One job per page, each on its own runner: pages are audited in parallel
+    # without sharing a CPU, which would skew the performance scores.
+    name: Lighthouse ${{ matrix.page.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        page:
+          - { name: home, path: index.html }
+          - { name: legend, path: legend/index.html }
+          - { name: privacy, path: privacy/index.html }
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -19,5 +28,7 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./lighthouserc.json
+          urls: http://localhost/${{ matrix.page.path }}
           uploadArtifacts: true
+          artifactName: lighthouse-results-${{ matrix.page.name }}
           temporaryPublicStorage: true

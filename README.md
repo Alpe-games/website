@@ -15,7 +15,7 @@ Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no
 
 ## CI
 
-`.github/workflows/lighthouse.yml` runs Lighthouse (desktop, 3 runs) on every push and pull request to `main`, same setup as alpe.dev. It warns if performance, accessibility, best practices or SEO drop below 90; the report link appears in the job log.
+`.github/workflows/lighthouse.yml` runs Lighthouse (desktop, 3 runs per page) on every push and pull request to `main`. Each page (`/`, `/legend`, `/privacy`) is a separate matrix job on its own runner, so pages run in parallel without competing for CPU. To audit a new page, add it to the matrix. It warns if performance, accessibility, best practices or SEO drop below 90; the report link appears in the job log.
 
 Lighthouse runs with reduced motion forced on, so it audits the finished page. Otherwise it would catch the intro animation halfway through and report false contrast failures on text that is still fading in.
 
