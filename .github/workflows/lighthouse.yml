@@ -7,34 +7,38 @@ on:
     branches: [main]
 
 jobs:
-  # Every .html file in the repo is a page, so the page list is the file tree itself:
-  # a new page is audited as soon as it exists, nothing to update here.
-  pages:
-    name: Find pages
+  # Same build Vercel runs: checks every page (canonical URL or explicit noindex),
+  # writes the sitemap, and lists the pages for the Lighthouse matrix.
+  build:
+    name: Build and check pages
     runs-on: ubuntu-latest
     outputs:
-      list: ${{ steps.find.outputs.list }}
+      pages: ${{ steps.pages.outputs.list }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: List HTML pages
-        id: find
-        run: |
-          list=$(find . -name '*.html' -not -path './.git/*' -not -path './node_modules/*' \
-            | sed 's#^\./##' | sort | jq -R . | jq -cs .)
-          echo "Pages: $list"
-          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test the build script
+        run: node --test scripts/build.test.mjs
+      - name: Build
+        run: node scripts/build.mjs
+      - name: List pages
+        id: pages
+        run: echo "list=$(node scripts/build.mjs --pages)" >> "$GITHUB_OUTPUT"
 
   lighthouse:
     # One job per page, each on its own runner: pages are audited in parallel
     # without sharing a CPU, which would skew the performance scores.
     name: Lighthouse ${{ matrix.page }}
-    needs: pages
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        page: ${{ fromJSON(needs.pages.outputs.list) }}
+        page: ${{ fromJSON(needs.build.outputs.pages) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -43,7 +47,7 @@ jobs:
         id: name
         run: echo "value=lighthouse-$(echo '${{ matrix.page }}' | tr '/.' '--')" >> "$GITHUB_OUTPUT"
 
-      # Static site: no install or build step, Lighthouse serves the repo root directly
+      # Lighthouse serves public/ directly (see lighthouserc.json)
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12
         with:

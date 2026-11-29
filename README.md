@@ -1,6 +1,15 @@
 # alpe.games
 
-Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no build step, no dependencies.
+Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencies. Everything that is served lives in `public/`; the rest of the repo (scripts, CI, config) is never deployed.
+
+## Build
+
+`node scripts/build.mjs` is the only build step (Vercel runs it on every deploy). It finds every HTML page in `public/` and fails if a page is neither indexable with a `<link rel="canonical">` matching its URL, nor explicitly hidden with `<meta name="robots" content="noindex">`. Then it writes `public/sitemap.xml` (generated, not committed). So a new page can't silently miss the sitemap, and a wrong canonical can't ship.
+
+- `node --test scripts/build.test.mjs` runs its tests.
+- `node scripts/build.mjs --pages` prints the page list as JSON (used by CI).
+
+## Files in `public/`
 
 | File | What it is |
 | --- | --- |
@@ -11,17 +20,19 @@ Placeholder site for Alpe, a tiny independent game studio. Plain static HTML: no
 | `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |
 | `legend/` | Game landing page at `/legend` (Reddit hook test). Signup form posts to Kit with the visitor's `utm_source`, `utm_campaign`, `utm_content` as custom fields; the headline switches to match `utm_content`. Config (Kit form ids, optionally one per hook; Umami id; hooks) sits at the top of the page script. No game name yet (`GAME_NAME` in the script). Own `og-image.png` |
 | `privacy/` | Privacy policy at `/privacy` (newsletter via Kit, cookieless Umami, Vercel hosting). Linked from `/legend` |
-| `vercel.json` | Clean URLs without trailing slash, so `legend/index.html` serves at `/legend` |
+| `robots.txt` | Allows everything and points to the sitemap |
+
+At the repo root, `vercel.json` sets the build command, serves `public/`, and uses clean URLs without trailing slash, so `legend/index.html` serves at `/legend`.
 
 ## CI
 
-`.github/workflows/lighthouse.yml` runs Lighthouse (desktop, 3 runs per page) on every push and pull request to `main`. A first job lists every `.html` file in the repo, then each page gets its own matrix job on its own runner, so pages run in parallel without competing for CPU. New pages are picked up automatically. It warns if performance, accessibility, best practices or SEO drop below 90; the report link appears in the job log.
+`.github/workflows/lighthouse.yml` runs Lighthouse (desktop, 3 runs per page) on every push and pull request to `main`. A first job runs the build script's tests and the build (same checks as Vercel) and outputs the page list. Then each page gets its own matrix job on its own runner, so pages run in parallel without competing for CPU. New pages are picked up automatically. It warns if performance, accessibility, best practices or SEO drop below 90; the report link appears in the job log.
 
 Lighthouse runs with reduced motion forced on, so it audits the finished page. Otherwise it would catch the intro animation halfway through and report false contrast failures on text that is still fading in.
 
 ## Deploy on Vercel
 
-1. In Vercel: **Add New → Project**, import `alpegames/website`. Framework preset: **Other**. No build command, no output directory. Deploy.
+1. In Vercel: **Add New → Project**, import `alpegames/website`. Framework preset: **Other**. Build command and output directory come from `vercel.json`. Deploy.
 2. In the project: **Settings → Domains**, add `alpe.games`. Add `www.alpe.games` too and set it to redirect to `alpe.games`.
 3. Vercel will show "Invalid Configuration" for both: that's expected, because DNS lives on Cloudflare. Copy the values from each domain card.
 
