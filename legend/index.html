@@ -175,7 +175,7 @@
         <h2 id="signup-title">Get the demo first</h2>
         <p class="sub">One email when the playtest opens. Nothing else.</p>
         <!-- NEWSLETTER: Kit form. Ids live in KIT_FORMS in the script below; the script sets the action. -->
-        <form id="signup" action="https://app.kit.com/forms/" method="post">
+        <form id="signup" action="https://app.kit.com/forms/10257076/subscriptions" method="post">
           <label class="sr" for="email">Email address</label>
           <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
           <input type="hidden" name="fields[utm_source]">
@@ -219,7 +219,7 @@
     // Kit form ids. "default" is required. Optional: one form per hook (key = utm_content).
     // Kit shows a subscriber count per form, so per-hook forms give signups per hook
     // even if custom fields turn out to be unavailable on the free plan.
-    var KIT_FORMS = { "default": "" };
+    var KIT_FORMS = { "default": "10257076" };
     var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
     // utm_content value -> headline. Keys must match the links posted on Reddit.
     var HOOKS = {
