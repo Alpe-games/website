@@ -139,8 +139,17 @@
     .features h3 { font-size: 1rem; letter-spacing: -0.01em; }
     .features p { margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
 
-    .follow { margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; }
-    .follow a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+    .social { margin-top: 2.75rem; }
+    .social h2 { font-size: 1rem; letter-spacing: -0.01em; }
+    .social ul { list-style: none; padding: 0; margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .social a {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.6rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .social a:hover, .social a:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); outline: none; }
+    .social svg { width: 18px; height: 18px; flex: none; }
 
     footer { padding: 1.5rem 1rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
   </style>
@@ -184,7 +193,7 @@
           <button type="submit">Notify me</button>
         </form>
         <p class="status" id="status" role="status" aria-live="polite"></p>
-        <p class="fine">Your email is stored with Kit, our newsletter provider, only to send game news. Unsubscribe with one click.</p>
+        <p class="fine">Your email is stored with Kit, our newsletter provider, only to send game news. Unsubscribe with one click. <a href="/privacy">Privacy</a></p>
       </section>
 
       <ul class="features">
@@ -206,11 +215,17 @@
         </li>
       </ul>
 
-      <p class="follow">Follow development on <a href="https://x.com/alpegames" rel="noopener">X</a> and <a href="https://bsky.app/profile/alpe.games" rel="noopener">Bluesky</a>.</p>
+      <section class="social" aria-labelledby="social-title">
+        <h2 id="social-title">Follow development</h2>
+        <ul>
+          <li><a href="https://x.com/alpegames" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@alpegames</span></a></li>
+          <li><a href="https://bsky.app/profile/alpe.games" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg><span>@alpe.games</span></a></li>
+        </ul>
+      </section>
     </div>
   </main>
 
-  <footer>© 2026 <a href="/">Alpe</a></footer>
+  <footer>© 2026 <a href="/">Alpe</a> · <a href="/privacy">Privacy</a></footer>
 
   <script>
   (function () {
