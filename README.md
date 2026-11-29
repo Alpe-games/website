@@ -18,7 +18,7 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 | `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
 | `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |
-| `legend/` | Game landing page at `/legend` (Reddit hook test). Signup form posts to Kit with the visitor's `utm_source`, `utm_campaign`, `utm_content` as custom fields; the headline switches to match `utm_content`. Config (Kit form ids, optionally one per hook; Umami id; hooks) sits at the top of the page script. No game name yet (`GAME_NAME` in the script). Own `og-image.png` |
+| `legend/` | Game landing page at `/legend` (Reddit hook test). Signup form posts to Kit with the visitor's `utm_source`, `utm_campaign`, `utm_content` as custom fields; the headline switches to match `utm_content`. Config (Kit form ids, optionally one per hook; Umami id; hooks) sits at the top of the page script. Codename "Project Matterhorn" (not the final title) in title, meta and eyebrow. Own `og-image.png` |
 | `privacy/` | Privacy policy at `/privacy` (newsletter via Kit, cookieless Umami, Vercel hosting). Linked from `/legend` |
 | `robots.txt` | Allows everything and points to the sitemap |
 

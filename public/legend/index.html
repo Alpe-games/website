@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- GAME NAME: undecided, so the page has none. When there is one: set GAME_NAME in the script and add it to <title> and og:title. -->
-  <title>A boss rush by Alpe — skip the grind, fight the legend</title>
-  <meta name="description" content="A boss rush with MOBA-style ability kits. 6–8 hand-crafted bosses, a bard who sings your rise from nobody to legend, and your last hero returns as a secret boss.">
+  <!-- GAME NAME: "Project Matterhorn" is a codename, not the final title. It is static HTML (title, meta,
+       eyebrow) so crawlers and link previews see it; to rename, replace "Project Matterhorn" in this file
+       and regenerate og-image.png from scripts/og/legend.html (1200×630 screenshot). -->
+  <title>Project Matterhorn — a boss rush by Alpe</title>
+  <meta name="description" content="Project Matterhorn (codename) is a boss rush with MOBA-style ability kits. 6–8 hand-crafted bosses, a bard who sings your rise from nobody to legend, and your last hero returns as a secret boss.">
   <link rel="canonical" href="https://alpe.games/legend">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -19,13 +21,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpe">
-  <meta property="og:title" content="A boss rush by Alpe — skip the grind, fight the legend">
+  <meta property="og:title" content="Project Matterhorn — a boss rush by Alpe">
   <meta property="og:description" content="Skip the grind. Live only the battles that made you a legend. MOBA-style kits against hand-crafted bosses.">
   <meta property="og:url" content="https://alpe.games/legend">
   <meta property="og:image" content="https://alpe.games/legend/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A boss rush by Alpe: skip the grind, live only the battles that made you a legend">
+  <meta property="og:image:alt" content="Project Matterhorn, a boss rush by Alpe: skip the grind, live only the battles that made you a legend">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@alpegames">
 
@@ -79,7 +81,6 @@
 
     main { padding: 1.5rem 0 3rem; }
     .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    #game-name::after { content: " · "; }
     h1 { margin-top: 0.6rem; font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 750; text-wrap: balance; }
     .pitch { margin-top: 1rem; font-size: clamp(1.05rem, 2.6vw, 1.2rem); color: var(--muted); max-width: 36rem; }
 
@@ -163,7 +164,7 @@
 
   <main>
     <div class="wrap">
-      <p class="eyebrow"><span id="game-name" hidden></span>A boss rush · in development</p>
+      <p class="eyebrow">Project Matterhorn · a boss rush in development</p>
       <!-- Headline matches the Reddit hook the visitor came from (utm_content), see the script below -->
       <h1 id="hook">Skip the grind. Live only the battles that made you a legend.</h1>
       <p class="pitch">Every boss is a chapter of your legend, fought with a MOBA kit of skillshots, cooldowns and patterns to read.</p>
@@ -230,7 +231,6 @@
   <script>
   (function () {
     // ---- Config ----
-    var GAME_NAME = "";                   // undecided; set it to show it above the headline
     // Kit form ids. "default" is required. Optional: one form per hook (key = utm_content).
     // Kit shows a subscriber count per form, so per-hook forms give signups per hook
     // even if custom fields turn out to be unavailable on the free plan.
@@ -263,7 +263,6 @@
       try { utm.utm_source = "ref:" + new URL(document.referrer).hostname; } catch (e) {}
     }
 
-    if (GAME_NAME) { var gn = document.getElementById("game-name"); gn.textContent = GAME_NAME; gn.hidden = false; }
     if (HOOKS[utm.utm_content]) document.getElementById("hook").textContent = HOOKS[utm.utm_content];
 
     var form = document.getElementById("signup");
