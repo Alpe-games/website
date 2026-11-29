@@ -1,8 +1,7 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": ".",
-      "url": ["http://localhost/index.html", "http://localhost/legend/index.html", "http://localhost/privacy/index.html"],
+      "staticDistDir": "./public",
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",

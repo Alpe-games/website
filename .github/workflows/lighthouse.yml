@@ -7,17 +7,62 @@ on:
     branches: [main]
 
 jobs:
-  lighthouse:
-    name: Lighthouse Audit
+  # Same build Vercel runs: checks every page (canonical URL or explicit noindex),
+  # writes the sitemap, and lists the pages for the Lighthouse matrix.
+  build:
+    name: Build and check pages
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.list }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test the build script
+        run: node --test scripts/build.test.mjs
+      - name: Build
+        run: node scripts/build.mjs
+      - name: List pages
+        id: pages
+        run: echo "list=$(node scripts/build.mjs --pages)" >> "$GITHUB_OUTPUT"
+
+  lighthouse:
+    # One job per page, each on its own runner: pages are audited in parallel
+    # without sharing a CPU, which would skew the performance scores.
+    name: Lighthouse ${{ matrix.page }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        page: ${{ fromJSON(needs.build.outputs.pages) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
-      # Static site: no install or build step, Lighthouse serves the repo root directly
-      - name: Run Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v12
+      - name: Set up Node
+        uses: actions/setup-node@v5
         with:
-          configPath: ./lighthouserc.json
-          uploadArtifacts: true
-          temporaryPublicStorage: true
+          node-version: 22
+
+      # LHCI CLI directly, not treosh/lighthouse-ci-action: the action ignores `urls`
+      # when lighthouserc.json sets staticDistDir, so every job would audit every page.
+      # Lighthouse serves public/ (see lighthouserc.json); Chrome is preinstalled on the runner.
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="http://localhost/${{ matrix.page }}"
+
+      - name: Artifact name
+        id: name
+        if: always()
+        run: echo "value=lighthouse-$(echo '${{ matrix.page }}' | tr '/.' '--')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ steps.name.outputs.value }}
+          path: .lighthouseci
+          include-hidden-files: true
