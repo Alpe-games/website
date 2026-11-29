@@ -174,8 +174,8 @@
       <section class="signup" aria-labelledby="signup-title">
         <h2 id="signup-title">Get the demo first</h2>
         <p class="sub">One email when the playtest opens. Nothing else.</p>
-        <!-- NEWSLETTER: Kit (ConvertKit) form. Set FORM_ID in the action URL and in the script below. -->
-        <form id="signup" action="https://app.kit.com/forms/FORM_ID/subscriptions" method="post">
+        <!-- NEWSLETTER: Kit form. Ids live in KIT_FORMS in the script below; the script sets the action. -->
+        <form id="signup" action="https://app.kit.com/forms/" method="post">
           <label class="sr" for="email">Email address</label>
           <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
           <input type="hidden" name="fields[utm_source]">
@@ -216,7 +216,10 @@
   (function () {
     // ---- Config ----
     var GAME_NAME = "";                   // undecided; set it to show it above the headline
-    var KIT_FORM_ID = "FORM_ID";          // Kit form id (Albe to create)
+    // Kit form ids. "default" is required. Optional: one form per hook (key = utm_content).
+    // Kit shows a subscriber count per form, so per-hook forms give signups per hook
+    // even if custom fields turn out to be unavailable on the free plan.
+    var KIT_FORMS = { "default": "" };
     var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
     // utm_content value -> headline. Keys must match the links posted on Reddit.
     var HOOKS = {
@@ -244,6 +247,8 @@
     if (HOOKS[utm.utm_content]) document.getElementById("hook").textContent = HOOKS[utm.utm_content];
 
     var form = document.getElementById("signup");
+    var kitId = KIT_FORMS[utm.utm_content] || KIT_FORMS["default"];
+    if (kitId) form.action = "https://app.kit.com/forms/" + kitId + "/subscriptions";
     keys.forEach(function (k) { form.elements["fields[" + k + "]"].value = utm[k] || "direct"; });
 
     // ---- Analytics (cookieless). Loaded only once configured. ----
@@ -262,7 +267,7 @@
     var status = document.getElementById("status");
     var button = form.querySelector("button");
     form.addEventListener("submit", function (ev) {
-      if (KIT_FORM_ID === "FORM_ID") {
+      if (!kitId) {
         ev.preventDefault();
         status.className = "status err";
         status.textContent = "Signups open very soon. Please check back in a day.";
