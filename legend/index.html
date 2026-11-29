@@ -219,7 +219,12 @@
     // Kit form ids. "default" is required. Optional: one form per hook (key = utm_content).
     // Kit shows a subscriber count per form, so per-hook forms give signups per hook
     // even if custom fields turn out to be unavailable on the free plan.
-    var KIT_FORMS = { "default": "10257076" };
+    var KIT_FORMS = {
+      "default":    "10257076",
+      "skip-grind": "10257093",
+      "moba-souls": "10257097",
+      "last-hero":  "10257099"
+    };
     var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
     // utm_content value -> headline. Keys must match the links posted on Reddit.
     var HOOKS = {
