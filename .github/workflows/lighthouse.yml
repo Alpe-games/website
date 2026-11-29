@@ -7,28 +7,48 @@ on:
     branches: [main]
 
 jobs:
+  # Every .html file in the repo is a page, so the page list is the file tree itself:
+  # a new page is audited as soon as it exists, nothing to update here.
+  pages:
+    name: Find pages
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.find.outputs.list }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: List HTML pages
+        id: find
+        run: |
+          list=$(find . -name '*.html' -not -path './.git/*' -not -path './node_modules/*' \
+            | sed 's#^\./##' | sort | jq -R . | jq -cs .)
+          echo "Pages: $list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
   lighthouse:
     # One job per page, each on its own runner: pages are audited in parallel
     # without sharing a CPU, which would skew the performance scores.
-    name: Lighthouse ${{ matrix.page.name }}
+    name: Lighthouse ${{ matrix.page }}
+    needs: pages
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        page:
-          - { name: home, path: index.html }
-          - { name: legend, path: legend/index.html }
-          - { name: privacy, path: privacy/index.html }
+        page: ${{ fromJSON(needs.pages.outputs.list) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Artifact name
+        id: name
+        run: echo "value=lighthouse-$(echo '${{ matrix.page }}' | tr '/.' '--')" >> "$GITHUB_OUTPUT"
 
       # Static site: no install or build step, Lighthouse serves the repo root directly
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./lighthouserc.json
-          urls: http://localhost/${{ matrix.page.path }}
+          urls: http://localhost/${{ matrix.page }}
           uploadArtifacts: true
-          artifactName: lighthouse-results-${{ matrix.page.name }}
+          artifactName: ${{ steps.name.outputs.value }}
           temporaryPublicStorage: true
