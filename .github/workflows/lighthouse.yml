@@ -43,16 +43,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # LHCI CLI directly, not treosh/lighthouse-ci-action: the action ignores `urls`
+      # when lighthouserc.json sets staticDistDir, so every job would audit every page.
+      # Lighthouse serves public/ (see lighthouserc.json); Chrome is preinstalled on the runner.
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="http://localhost/${{ matrix.page }}"
+
       - name: Artifact name
         id: name
+        if: always()
         run: echo "value=lighthouse-$(echo '${{ matrix.page }}' | tr '/.' '--')" >> "$GITHUB_OUTPUT"
 
-      # Lighthouse serves public/ directly (see lighthouserc.json)
-      - name: Run Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v12
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          configPath: ./lighthouserc.json
-          urls: http://localhost/${{ matrix.page }}
-          uploadArtifacts: true
-          artifactName: ${{ steps.name.outputs.value }}
-          temporaryPublicStorage: true
+          name: ${{ steps.name.outputs.value }}
+          path: .lighthouseci
+          include-hidden-files: true
