@@ -225,7 +225,7 @@
       "moba-souls": "10257097",
       "last-hero":  "10257099"
     };
-    var UMAMI_WEBSITE_ID = "";            // Umami Cloud website id; empty = analytics off
+    var UMAMI_WEBSITE_ID = "b0a12b02-c2b2-442c-bf2f-2d6361b4689e"; // Umami Cloud; empty = analytics off
     // utm_content value -> headline. Keys must match the links posted on Reddit.
     var HOOKS = {
       "skip-grind": "Skip the grind. Live only the battles that made you a legend.",
@@ -257,11 +257,13 @@
     keys.forEach(function (k) { form.elements["fields[" + k + "]"].value = utm[k] || "direct"; });
 
     // ---- Analytics (cookieless). Loaded only once configured. ----
-    if (UMAMI_WEBSITE_ID) {
+    // Only on the live domain: previews, localhost and Lighthouse CI stay out of the stats
+    if (UMAMI_WEBSITE_ID && location.hostname === "alpe.games") {
       var s = document.createElement("script");
       s.defer = true;
       s.src = "https://cloud.umami.is/script.js";
       s.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
+      s.setAttribute("data-domains", "alpe.games");
       document.head.appendChild(s);
     }
     function track(name, data) {
