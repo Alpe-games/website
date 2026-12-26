@@ -14,6 +14,9 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 | File | What it is |
 | --- | --- |
 | `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode. On load the logo assembles itself (pure CSS/SVG, about 3 seconds); visitors with "reduce motion" turned on see the final page straight away. The head carries Organization and WebSite structured data (JSON-LD) so Google can tell Alpe apart from other "Alpe" results |
+| `wildertide/` | Game overview at `/wildertide`, linked from the home page and the blog |
+| `blog/` | Studio blog index and individual entries. Each post has a directory with its own `index.html`. The first entry, `/blog/learning-to-read-the-sea`, includes a silent film with captions and a text alternative. The optional `player.js` keeps controls below the footage. |
+| `studio.css`, `media/wildertide/` | Shared light and dark styling for the blog and game pages, plus locally served game artwork and footage |
 | `fonts/` | Inter variable font, self-hosted (SIL Open Font License, see `OFL.txt`) |
 | `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |

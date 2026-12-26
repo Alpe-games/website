@@ -1,0 +1,134 @@
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f4f1ea;
+  --ink: #13223f;
+  --muted: #4a5670;
+  --gold: #d4a03c;
+  --rule: #c9c7c3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #13223f;
+    --ink: #f4f1ea;
+    --muted: #b7c1d3;
+    --gold: #e0a84b;
+    --rule: #46536b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 Inter, system-ui, sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: .13em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip { position: absolute; top: -10rem; padding: 1rem; background: var(--paper); }
+.skip:focus { top: .5rem; left: .5rem; z-index: 1; }
+.wrap { width: min(90%, 70rem); margin-inline: auto; }
+header, footer, nav, .brand { display: flex; align-items: center; }
+header, footer { justify-content: space-between; gap: 1rem; }
+header { padding: clamp(1.1rem, 3vw, 2rem) 0; }
+.brand { font-size: clamp(1.15rem, 3.2vw, 1.55rem); font-weight: 750; letter-spacing: -.04em; }
+.brand img { width: 1.45em; height: auto; margin-right: .4em; }
+.brand span { font-weight: 350; color: var(--muted); margin-left: .2em; }
+nav { gap: clamp(1rem, 4vw, 2.5rem); font-weight: 600; font-size: .95rem; }
+nav a { padding-block: .6rem; }
+.brand, nav a, .story { text-decoration: none; }
+nav a:is(:hover, [aria-current]) { text-decoration: underline .18em var(--gold); text-underline-offset: .45em; }
+footer { margin-top: auto; flex-wrap: wrap; border-top: 1px solid var(--rule); padding: 1.7rem 0 2rem; color: var(--muted); font-size: .9rem; }
+footer a:first-of-type { margin-left: auto; }
+main { padding-bottom: clamp(3.2rem, 7vw, 6rem); }
+img, video { display: block; width: 100%; height: auto; }
+h1, h2 { line-height: 1.07; letter-spacing: -.05em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 7.4vw, 5.4rem); font-weight: 760; }
+h2 { font-size: clamp(1.7rem, 3.3vw, 2.55rem); }
+.label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .75rem;
+  font-weight: 680;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.label::before { content: ""; height: 3px; width: 2rem; background: var(--gold); }
+.more { display: inline-block; font-size: 1rem; line-height: 1.5; font-weight: 680; text-decoration: underline .16em var(--gold); text-underline-offset: .35em; }
+.more::after { content: " →"; }
+.lead { font: clamp(1.35rem, 2.6vw, 1.9rem)/1.44 Georgia, serif; text-wrap: pretty; }
+.intro { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 4.5rem); }
+.intro p { margin-top: 1rem; color: var(--muted); }
+.story { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.4rem, 5vw, 4rem); align-items: center; }
+.story img, .prose img, .hero, .player { border-radius: .8rem; }
+.story h2 { margin: .8rem 0 1rem; }
+.story:hover .more { text-decoration-color: currentColor; }
+.story p, .pitch p { color: var(--muted); font-size: 1.06rem; max-width: 46ch; }
+.story .more { margin-top: 1.5rem; }
+
+/* Place the name in the open sky above the mast. */
+.hero { overflow: hidden; position: relative; background: #b0dbf1; }
+.hero img { height: clamp(24rem, 48vw, 38rem); object-fit: cover; object-position: 50% 58%; }
+.hero h1 {
+  position: absolute;
+  top: 16%;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: center;
+  color: #13223f;
+  font-size: clamp(2.5rem, 10.2vw, 7.75rem);
+  font-family: Georgia, serif;
+  letter-spacing: -.06em;
+}
+.pitch { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 6%; padding: clamp(2.3rem, 6vw, 5rem) 0; }
+.pitch h2 { max-width: 18ch; margin-top: .8rem; }
+.pitch p + p { margin-top: 1rem; }
+.pitch + .story { border-top: 1px solid var(--rule); padding-top: clamp(2.3rem, 6vw, 5rem); }
+
+/* Diary */
+.prose { width: min(90%, 59rem); margin-inline: auto; }
+.prose > :not(figure, h1) { width: min(100%, 42rem); margin-inline: auto; }
+.prose .label { justify-content: center; margin-block: clamp(1.6rem, 5vw, 4rem) 1rem; }
+.prose h1 { margin-bottom: clamp(1.8rem, 4vw, 3rem); font-size: clamp(2.65rem, 6.5vw, 4.75rem); text-align: center; }
+.prose p { margin: 1.2em auto; font: clamp(1.16rem, 2vw, 1.32rem)/1.65 Georgia, serif; text-wrap: pretty; }
+.prose p.lead { font-size: clamp(1.38rem, 2.6vw, 1.85rem); line-height: 1.4; }
+.prose h2 { margin-top: 1.7em; }
+.prose figure { margin: 2.3rem auto; }
+figcaption, details { color: var(--muted); font-size: .91rem; }
+figcaption { margin-top: .8rem; }
+summary { cursor: pointer; font-weight: 600; }
+.prose details p { font: inherit; }
+.prose .back { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
+.player { background: #062330; color: #fff; overflow: hidden; }
+.player:fullscreen { display: flex; flex-direction: column; justify-content: center; }
+.player:fullscreen video { min-height: 0; }
+.player:has(.controls) video { cursor: pointer; }
+.controls { display: flex; align-items: center; gap: .55rem; padding: .5rem .85rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.controls button { min-width: 3.75rem; min-height: 44px; font: inherit; font-weight: 600; color: #ffd28b; background: none; border: 0; cursor: pointer; }
+.controls input { min-width: 0; flex: 1; accent-color: #ffd28b; cursor: pointer; height: 28px; }
+@media (max-width: 46rem) {
+  .story, .pitch { grid-template-columns: 1fr; gap: 1.3rem; }
+  .pitch p, .story p { max-width: none; }
+  nav { font-size: .875rem; }
+  .prose .label { font-size: .64rem; letter-spacing: .06em; text-align: center; }
+  .prose .label::before { display: none; }
+}
+@media (max-width: 30rem) {
+  .brand span { display: none; }
+  .controls { gap: .3rem; font-size: .8rem; padding: .25rem .4rem; }
+  .controls button { min-width: 3.1rem; }
+  footer { font-size: .8rem; gap: .6rem; }
+}
