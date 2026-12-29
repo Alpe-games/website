@@ -157,6 +157,7 @@
   const pause = q(".pause");
   function freeze(frozen) {
     root.classList.toggle("still", frozen);
+    syncBattle();
     pause.setAttribute(
       "aria-label",
       frozen ? "Resume animation" : "Pause animation",
@@ -211,6 +212,7 @@
     run("p", { opacity: 0 }, { opacity: 1 }, 570, 1190);
     if (root.classList.contains("still")) {
       root.classList.remove("still");
+      syncBattle();
       pause.setAttribute("aria-label", "Pause animation");
     }
     for (const spark of root.querySelectorAll(".flash")) {
@@ -303,5 +305,105 @@
   }
   window.addEventListener("scroll", drift, { passive: true });
   drift();
+  // Battle coordinates are local to the 800 × 520 sea illustration.
+  const duel = q(".duel");
+  const ships = [q(".hero-ship"), q(".raider")];
+  const effects = q(".salvo");
+  const [flash, smoke, ball, hit, splash, ring] = effects.children;
+  const shots = [
+    { x: 334, y: 360, endX: 580, endY: 275, angle: -42 },
+    { x: 499, y: 229, endX: 370, endY: 451, angle: 197, miss: true },
+    { x: 334, y: 360, endX: 487, endY: 327, angle: -42, miss: true },
+    { x: 499, y: 229, endX: 205, endY: 435, angle: 197 },
+  ];
+  let elapsed = 0,
+    previous = 0,
+    frame = 0,
+    visible = false;
+  function place(node, x, y, scale, opacity, angle = 0) {
+    node.setAttribute("opacity", Math.max(0, opacity));
+    if (opacity > 0)
+      node.setAttribute(
+        "transform",
+        `translate(${x} ${y}) rotate(${angle}) scale(${scale})`,
+      );
+  }
+  function battle(now) {
+    if (previous) elapsed += Math.min(now - previous, 80);
+    previous = now;
+    const turn = Math.floor(elapsed / 2200) % shots.length;
+    const shot = shots[turn],
+      t = (elapsed % 2200) / 1000;
+    const { x, y, endX, endY, angle, miss } = shot;
+    const flight = 0.77;
+    const impact = t - flight;
+    const kick = (s) =>
+      s < 0 ? 0 : Math.sin(Math.min(s * 11, Math.PI)) * Math.exp(-5 * s);
+    ships.forEach((ship, i) => {
+      const phase = elapsed * 0.002 + i * 3;
+      const recoil = i === turn % 2 ? kick(t) : miss ? 0 : kick(impact);
+      ship.setAttribute(
+        "transform",
+        `translate(${-18 * recoil} ${5 * Math.sin(phase)}) rotate(${1.7 * Math.cos(phase) - 4 * recoil} 240 325)`,
+      );
+    });
+    place(flash, x, y, 1 + t, 1 - t / 0.18, angle);
+    const direction = turn % 2 ? -1 : 1;
+    for (let i = 0; i < smoke.children.length; i++) {
+      const age = t - i * 0.07;
+      place(
+        smoke.children[i],
+        x + direction * (16 + age * (20 + i * 25)),
+        y - age * (66 - i * 16),
+        0.45 + age,
+        age < 0 ? 0 : 0.8 - age * 0.7,
+      );
+    }
+    // A constant horizontal speed and quadratic vertical displacement.
+    const u = t / flight,
+      arc = turn % 2 ? 300 : 180;
+    place(
+      ball,
+      x + (endX - x) * u,
+      y + (endY - y) * u - arc * u * (1 - u),
+      1,
+      u < 1 ? 1 : 0,
+      (Math.atan2(endY - y - arc * (1 - 2 * u), endX - x) * 180) / Math.PI,
+    );
+    const age = Math.max(0, impact);
+    place(
+      hit,
+      endX,
+      endY,
+      0.5 + age * 2,
+      miss || impact < 0 ? 0 : 1 - age * 2.7,
+      age * 75,
+    );
+    place(
+      splash,
+      endX,
+      endY,
+      Math.sin(Math.min(age * 4, Math.PI)),
+      !miss || impact < 0 ? 0 : 1 - age,
+    );
+    place(ring, endX, endY, 0.3 + age * 1.6, !miss || impact < 0 ? 0 : 1 - age);
+    frame = requestAnimationFrame(battle);
+  }
+  function syncBattle() {
+    cancelAnimationFrame(frame);
+    previous = 0;
+    if (motion.matches) {
+      effects.setAttribute("visibility", "hidden");
+      ships.forEach((ship) => ship.removeAttribute("transform"));
+    } else if (visible && !root.classList.contains("still")) {
+      effects.removeAttribute("visibility");
+      frame = requestAnimationFrame(battle);
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncBattle();
+  }).observe(duel);
+  motion.addEventListener("change", syncBattle);
   if (!motion.matches) replay();
 })();

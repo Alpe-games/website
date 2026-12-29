@@ -327,7 +327,21 @@
             <h1>alpe games</h1>
             <p>Indie game studio in Italy</p>
           </div>
-          <a class="down" href="#studio">Explore the studio <span>↓</span></a>
+          <a class="down" href="#studio"
+            >Explore the studio
+            <span aria-hidden="true"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 2v14m-5-5 5 5 5-5" /></svg></span
+          ></a>
         </section>
         <section id="studio" aria-label="Our studio">
           <svg
@@ -586,91 +600,183 @@
               </g>
               <path filter="url(#paper)" opacity=".13" d="M0 0H1200V700H0Z" />
             </svg>
-            <svg class="sloop" viewBox="0 0 490 440">
-              <g fill="#e1fff4" opacity=".58">
-                <path
-                  d="M44 344q61-17 136-9l-96 5 38 3zm65 32 154-14-42 9 84 1zm184-29 153-17-45 9 36 2zM214 402l89-12-29 9z"
-                />
-              </g>
-              <g class="hull">
-                <path
-                  fill="#072638"
-                  d="M88 276l42 9 16 22 166-6 69-30-31 50-64 27-134-3-40-18z"
-                />
-                <path
-                  fill="#a34930"
-                  d="m117 317 98 9 117-10 29-19-24 26-59 16-121-3z"
-                />
-                <path
-                  stroke="#ecad5d"
-                  stroke-width="6"
-                  fill="none"
-                  d="m93 279 39 8 15 20 166-5 75-38 44-27"
-                />
-                <path
-                  fill="none"
-                  stroke="#132b33"
-                  stroke-width="3"
-                  d="M95 279 230 58 398 259M212 308l21-279M161 291 127 110"
-                />
-                <path
-                  fill="none"
-                  stroke="#512e28"
-                  stroke-width="8"
-                  d="m213 308 20-271M161 291 127 110"
-                />
-                <path
-                  fill="#fb6239"
-                  d="M229 37c-36-17-53 16-101-4l26 22-18 17c37 6 62-27 92-10zM126 109l-47 20 52-5z"
-                />
-                <path
-                  fill="#d09959"
-                  d="M103 157l68-17q-26 82 7 125l-82 11q-20-52 7-119"
-                />
-                <path
-                  fill="#ffe5ab"
-                  d="M103 157l63-13q-27 73-3 109l-67 23q-20-52 7-119"
-                />
-                <path
-                  fill="#c98149"
-                  d="M158 109l141-22q-36 93 9 169l-147 30q-43-91-3-177"
-                />
-                <path
-                  fill="#fff1cd"
-                  d="M158 109l141-22q-49 90-14 154l-124 45q-43-91-3-177"
-                />
-                <path
-                  fill="#f3c383"
-                  d="M158 109q-22 70 3 177-43-91-3-177M245 238l27-7-6-23-26 9z"
-                />
-                <path
-                  fill="#fff1cd"
-                  d="M311 134q67 47 77 112l-65 22q-32-53-12-134"
-                />
-                <path
-                  fill="#f2bc71"
-                  d="M311 134q67 47 77 112l-65 22 48-31q-17-63-60-103"
-                />
-                <path
-                  fill="#184658"
-                  d="M210 146q4 33 32 31-27 8-29 41-7-31-34-31 28-8 31-41"
-                />
-                <path
-                  stroke="#492e26"
-                  stroke-width="6"
-                  stroke-linecap="round"
-                  d="m143 111 164-26M92 159l83-20"
-                />
-                <g fill="#ffc676">
-                  <circle cx="161" cy="318" r="4" />
-                  <circle cx="186" cy="319" r="4" />
-                  <circle cx="211" cy="319" r="4" />
+            <svg class="duel" viewBox="0 0 800 520">
+              <defs>
+                <g id="cutter">
+                  <g fill="#e1fff4" opacity=".58">
+                    <path
+                      d="M44 344q61-17 136-9l-96 5 38 3zm65 32 154-14-42 9 84 1zm184-29 153-17-45 9 36 2zM214 402l89-12-29 9z"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      fill="#072638"
+                      d="M88 276l42 9 16 22 166-6 69-30-31 50-64 27-134-3-40-18z"
+                    />
+                    <path
+                      fill="var(--planks)"
+                      d="m117 317 98 9 117-10 29-19-24 26-59 16-121-3z"
+                    />
+                    <path
+                      stroke="#ecad5d"
+                      stroke-width="6"
+                      fill="none"
+                      d="m93 279 39 8 15 20 166-5 75-38 44-27"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#132b33"
+                      stroke-width="3"
+                      d="M95 279 230 58 398 259M212 308l21-279M161 291 127 110"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#512e28"
+                      stroke-width="8"
+                      d="m213 308 20-271M161 291 127 110"
+                    />
+                    <path
+                      fill="var(--banner)"
+                      d="M229 37c-36-17-53 16-101-4l26 22-18 17c37 6 62-27 92-10zM126 109l-47 20 52-5z"
+                    />
+                    <path
+                      fill="#d09959"
+                      d="M103 157l68-17q-26 82 7 125l-82 11q-20-52 7-119"
+                    />
+                    <path
+                      fill="var(--canvas)"
+                      d="M103 157l63-13q-27 73-3 109l-67 23q-20-52 7-119"
+                    />
+                    <path
+                      fill="#c98149"
+                      d="M158 109l141-22q-36 93 9 169l-147 30q-43-91-3-177"
+                    />
+                    <path
+                      fill="var(--canvas)"
+                      d="M158 109l141-22q-49 90-14 154l-124 45q-43-91-3-177"
+                    />
+                    <path
+                      fill="var(--patch)"
+                      d="M158 109q-22 70 3 177-43-91-3-177M245 238l27-7-6-23-26 9z"
+                    />
+                    <path
+                      fill="var(--canvas)"
+                      d="M311 134q67 47 77 112l-65 22q-32-53-12-134"
+                    />
+                    <path
+                      fill="var(--patch)"
+                      d="M311 134q67 47 77 112l-65 22 48-31q-17-63-60-103"
+                    />
+                    <path
+                      fill="var(--badge)"
+                      d="M210 146q4 33 32 31-27 8-29 41-7-31-34-31 28-8 31-41"
+                    />
+                    <path
+                      stroke="#492e26"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      d="m143 111 164-26M92 159l83-20"
+                    />
+                    <path fill="#142330" d="M315 295l9-13 34-2 2 17-44 8z" />
+                    <g fill="#ffc676">
+                      <circle cx="161" cy="318" r="4" />
+                      <circle cx="186" cy="319" r="4" />
+                      <circle cx="211" cy="319" r="4" />
+                    </g>
+                  </g>
+                  <path
+                    fill="#b8f1db"
+                    d="M83 349q123-6 240-17l-26 10 92-8-74 17-120 6 37-6z"
+                  />
+                </g>
+                <g id="gun">
+                  <path
+                    fill="#0b1825"
+                    stroke="#647889"
+                    stroke-width="2"
+                    d="M-9-15 54-10v20L-9 15Q-22 0-9-15Z"
+                  />
+                  <path
+                    stroke="#e0a955"
+                    stroke-width="5"
+                    d="M0-14v28m45-25v22"
+                  />
+                  <path fill="#253340" d="M50-13h9v26h-9z" />
+                  <circle
+                    r="8"
+                    fill="#94613a"
+                    stroke="#ffd076"
+                    stroke-width="3"
+                  />
+                </g>
+                <g id="powder">
+                  <path
+                    fill="#ff843a"
+                    d="m-4 0 24-24-2 14 48-7-25 16 22 17-43-5 5 16z"
+                  />
+                  <path fill="#fff5aa" d="M-2 0 27-9l-5 8 21 5-24 2 2 6Z" />
+                </g>
+                <g id="spray" fill="#c7fff4">
+                  <path
+                    d="M-56 0Q-16 0-37-39L-14-17Q-24-53 4-84L3-34 34-59 15-15 47-27 30-7 58 0Z"
+                  />
+                  <path
+                    fill="#57c9d1"
+                    d="M-22 0-21-19-9-9 0-49 5-12 21-27 13 0Z"
+                  />
+                  <circle cx="-28" cy="-56" r="5" />
+                  <circle cx="23" cy="-79" r="4" />
+                  <circle cx="45" cy="-45" r="3" />
+                </g>
+                <g id="sparks">
+                  <path
+                    fill="#ff7638"
+                    d="m-49-33 33 10 5-36 17 35 40-28-19 42 39 5-42 14 19 29-37-14-17 26-9-36-44-13 42-9z"
+                  />
+                  <path
+                    fill="#ffef9d"
+                    d="M-30-13-7-9l3-24 12 23 25-8L13 3l11 18-21-9-18 17 4-22z"
+                  />
+                </g>
+              </defs>
+              <g transform="translate(840 0) scale(-.87 .87)">
+                <g class="raider">
+                  <use href="#cutter" />
+                  <use href="#gun" transform="translate(335 281) rotate(-17)" />
                 </g>
               </g>
-              <path
-                fill="#b8f1db"
-                d="M83 349q123-6 240-17l-26 10 92-8-74 17-120 6 37-6z"
-              />
+              <g transform="translate(-45 118)">
+                <g class="hero-ship">
+                  <use href="#cutter" />
+                  <use href="#gun" transform="translate(335 281) rotate(-42)" />
+                </g>
+              </g>
+              <g class="salvo" visibility="hidden">
+                <use href="#powder" />
+                <g fill="#fff7df">
+                  <circle r="23" />
+                  <circle r="15" />
+                  <circle r="19" />
+                </g>
+                <g>
+                  <path fill="#ffce72" d="M-46 0 0-5V5Z" />
+                  <circle
+                    r="9"
+                    fill="#101c29"
+                    stroke="#ffda83"
+                    stroke-width="2"
+                  />
+                </g>
+                <use href="#sparks" />
+                <use href="#spray" />
+                <ellipse
+                  rx="57"
+                  ry="9"
+                  stroke="#c7fff4"
+                  stroke-width="3"
+                  fill="none"
+                />
+              </g>
             </svg>
           </div>
 
@@ -681,7 +787,9 @@
               Uncle Jeff left you a patched-up ship, five old sea dogs and a
               very large X in the sand. Your crew would rather you didn’t dig.
             </p>
-            <button type="button" class="discover" disabled>Site up soon</button>
+            <button type="button" class="discover" disabled>
+              Site up soon
+            </button>
           </div>
         </section>
       </main>

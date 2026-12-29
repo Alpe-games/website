@@ -473,6 +473,9 @@ body {
   color: #fff4db;
 }
 .down span {
+  display: grid;
+  place-items: center;
+  height: 32px;
   border: 1px solid #fff6;
   border-radius: 50%;
   width: 32px;
@@ -566,27 +569,28 @@ h2 span {
   width: 100%;
   height: 100%;
 }
-.sloop {
+.duel {
   position: absolute;
-  width: 40%;
-  right: 7%;
-  top: 19%;
+  width: 50%;
+  right: 3%;
+  top: 54%;
+  transform: translateY(-50%);
+  --canvas: #fff1cd;
+  --patch: #f3c383;
+  --banner: #fb6239;
+  --badge: #184658;
+  --planks: #a34930;
 }
-.hull {
-  transform-origin: 240px 325px;
+.raider {
+  --canvas: #923347;
+  --patch: #69253e;
+  --banner: #172436;
+  --badge: #ffdc91;
+  --planks: #563454;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hull {
-    animation: bob 5s ease-in-out infinite alternate;
-  }
-}
-@keyframes bob {
-  from {
-    transform: translateY(3px) rotate(-2deg);
-  }
-  to {
-    transform: translateY(-7px) rotate(2deg);
-  }
+/* The battle clock controls opacity directly, including the first frame. */
+.salvo * {
+  transition: none;
 }
 .gamecopy {
   top: 55%;
@@ -678,9 +682,6 @@ a:hover {
     top: 12%;
     right: 3%;
   }
-  .sloop {
-    top: 26%;
-  }
 }
 @media (max-width: 680px) {
   #top {
@@ -706,11 +707,11 @@ a:hover {
   .sea {
     transform-origin: 50% 25%;
   }
-  .sloop {
-    width: min(79%, 320px);
+  .duel {
+    width: min(94%, 440px);
     right: 50%;
-    transform: translateX(50%);
-    top: 12%;
+    transform: translate(50%, -50%);
+    top: 33%;
   }
   .tide {
     width: 195%;
@@ -783,10 +784,6 @@ a:hover {
     gap: 7px;
     font-size: 12px;
     left: 4%;
-  }
-  .down span {
-    border: none;
-    width: auto;
   }
 }
 @media (min-width: 451px) and (max-width: 680px) {
