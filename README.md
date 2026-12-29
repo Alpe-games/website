@@ -13,8 +13,9 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. Light theme (Navy & Gold) by default, dark theme (Midnight) when the visitor's system is in dark mode. On load the logo assembles itself (pure CSS/SVG, about 3 seconds); visitors with "reduce motion" turned on see the final page straight away. The head carries Organization and WebSite structured data (JSON-LD) so Google can tell Alpe apart from other "Alpe" results |
-| `wildertide/` | Game overview at `/wildertide`, linked from the home page and the blog |
+| `index.html`, `home.css`, `home.js` | Animated Alpine home. The scene follows the system colour scheme until the visitor chooses day or night. The choice is saved locally as `alpe-theme`. Reduced motion skips the intro and ambient motion. |
+| `brand/` | Home-specific favicon, app icons, manifest and social preview. The other pages keep their existing assets. |
+| `wildertide/` | Game overview at `/wildertide`, linked from the blog |
 | `blog/` | Studio blog index and individual entries. Each post has a directory with its own `index.html`. The first entry, `/blog/learning-to-read-the-sea`, includes a silent film with captions and a text alternative. The optional `player.js` keeps controls below the footage. |
 | `studio.css`, `media/wildertide/` | Shared light and dark styling for the blog and game pages, plus locally served game artwork and footage |
 | `fonts/` | Inter variable font, self-hosted (SIL Open Font License, see `OFL.txt`) |
@@ -24,6 +25,8 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 | `legend/` | Game landing page at `/legend` (Reddit hook test). Signup form posts to Kit with the visitor's `utm_source`, `utm_campaign`, `utm_content` as custom fields; the headline switches to match `utm_content`. Config (Kit form ids, optionally one per hook; Umami id; hooks) sits at the top of the page script. No game name yet (`GAME_NAME` in the script). Own `og-image.png` |
 | `privacy/` | Privacy policy at `/privacy` (newsletter via Kit, cookieless Umami, Vercel hosting). Linked from `/legend` |
 | `robots.txt` | Allows everything and points to the sitemap |
+
+The repository-level `brand/` directory contains day and night SVG and PNG logos, square avatars, covers and sharing cards. It is outside the deployed site.
 
 At the repo root, `vercel.json` sets the build command, serves `public/`, and uses clean URLs without trailing slash, so `legend/index.html` serves at `/legend`.
 

@@ -1,331 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alpe — independent game studio</title>
-  <meta name="description" content="Alpe is an indie game studio based in Italy. Developing Wildertide, a pirate adventure.">
-  <link rel="canonical" href="https://alpe.games/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alpe Games — Indie game studio in Italy</title>
+    <meta
+      name="description"
+      content="Alpe Games is an indie game studio based in Italy."
+    />
+    <link rel="canonical" href="https://alpe.games/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <script type="application/ld+json">
       {
-        "@type": "Organization",
-        "@id": "https://alpe.games/#organization",
-        "name": "Alpe",
-        "alternateName": "alpe games",
-        "url": "https://alpe.games/",
-        "logo": "https://alpe.games/icon-512.png",
-        "description": "Indie game studio based in Italy.",
-        "email": "hello@alpe.games",
-        "address": { "@type": "PostalAddress", "addressCountry": "IT" },
-        "sameAs": [
-          "https://x.com/alpegames",
-          "https://bsky.app/profile/alpe.games",
-          "https://www.instagram.com/alpegames/",
-          "https://www.youtube.com/channel/UCH5m1wv5Ny6yNQT5qk6EVeQ"
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://alpe.games/#organization",
+            "name": "Alpe Games",
+            "alternateName": "Alpe",
+            "url": "https://alpe.games/",
+            "logo": "https://alpe.games/brand/icon-512.png",
+            "description": "Indie game studio based in Italy.",
+            "email": "hello@alpe.games",
+            "address": { "@type": "PostalAddress", "addressCountry": "IT" },
+            "sameAs": [
+              "https://x.com/alpegames",
+              "https://bsky.app/profile/alpe.games",
+              "https://www.instagram.com/alpegames/",
+              "https://www.youtube.com/channel/UCH5m1wv5Ny6yNQT5qk6EVeQ"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://alpe.games/#website",
+            "name": "Alpe Games",
+            "alternateName": ["alpe games", "alpe.games"],
+            "url": "https://alpe.games/",
+            "publisher": { "@id": "https://alpe.games/#organization" }
+          }
         ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://alpe.games/#website",
-        "name": "Alpe",
-        "alternateName": ["alpe games", "alpe.games"],
-        "url": "https://alpe.games/",
-        "publisher": { "@id": "https://alpe.games/#organization" }
       }
-    ]
-  }
-  </script>
+    </script>
 
-  <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13223F" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.ico?v=prima-luce" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/brand/favicon.svg?v=prima-luce" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/brand/site.webmanifest" />
+    <meta
+      name="theme-color"
+      content="#fffaf0"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#09122a"
+      media="(prefers-color-scheme: dark)"
+    />
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Alpe">
-  <meta property="og:title" content="Alpe — independent game studio">
-  <meta property="og:description" content="Indie game studio based in Italy. Developing Wildertide, a pirate adventure.">
-  <meta property="og:url" content="https://alpe.games/">
-  <meta property="og:image" content="https://alpe.games/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Alpe logo, a letter A shaped like a mountain with a gold peak">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@alpegames">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alpe Games" />
+    <meta
+      property="og:title"
+      content="Alpe Games — Indie game studio in Italy"
+    />
+    <meta
+      property="og:description"
+      content="Indie game studio based in Italy."
+    />
+    <meta property="og:url" content="https://alpe.games/" />
+    <meta property="og:image" content="https://alpe.games/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Alpe Games — the sun rising inside a mountain above a snowy valley"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@alpegames" />
 
-  <style>
-    @font-face {
-      font-family: "Inter";
-      src: url("/fonts/inter-latin-wght.woff2") format("woff2");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    :root {
-      --bg: #F4F1EA;
-      --ink: #13223F;
-      --accent: #D4A03C;
-      --muted: #4A5670;
-      color-scheme: light dark;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #13223F;
-        --ink: #F4F1EA;
-        --accent: #E0A84B;
-        --muted: #A9B2C4;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
-    body {
-      min-height: 100svh;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 1.5rem;
-      text-align: center;
-    }
-
-    /* ---------- Logo ---------- */
-    .logo { width: clamp(150px, 32vw, 230px); height: auto; overflow: visible; }
-    .leg {
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 68;
-      stroke-dasharray: 1 1;
-      animation: draw 0.6s cubic-bezier(.65, 0, .35, 1) both;
-    }
-    .leg-l { animation-delay: 0.2s; }
-    .leg-r { animation-delay: 0.7s; }
-    .bar {
-      fill: var(--ink);
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: grow-x 0.45s cubic-bezier(.2, .8, .2, 1) 1.2s both;
-    }
-    .mountain {
-      fill: var(--ink);
-      animation: rise 0.75s cubic-bezier(.16, 1, .3, 1) 1.45s both;
-    }
-    .gold {
-      fill: var(--accent);
-      animation: rise 0.7s cubic-bezier(.16, 1, .3, 1) 1.85s both;
-    }
-    .shine {
-      opacity: 0.55;
-      animation: sweep 0.9s cubic-bezier(.4, 0, .2, 1) 2.5s both;
-    }
-
-    .final .ink { fill: var(--ink); }
-    .final .peak { fill: var(--accent); }
-    .anim  { animation: swap-out 0.01s steps(1, end) 2.6s both; }
-    .final { animation: swap-in 0.01s steps(1, end) 2.6s both; }
-    @keyframes swap-out { from { opacity: 1; } to { opacity: 0; } }
-    @keyframes swap-in  { from { opacity: 0; } to { opacity: 1; } }
-
-    @keyframes draw   { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @keyframes rise   { from { transform: translateY(250px); } to { transform: translateY(0); } }
-    @keyframes sweep  { from { transform: translateX(0); } to { transform: translateX(520px); } }
-
-    /* ---------- Wordmark ---------- */
-    .wordmark {
-      margin-top: 1.75rem;
-      font-size: clamp(2.6rem, 8vw, 4.25rem);
-      line-height: 1;
-      letter-spacing: -0.035em;
-      white-space: nowrap;
-    }
-    .wordmark .w1 { font-weight: 750; }
-    .wordmark .w2 { font-weight: 350; color: var(--muted); }
-    .wordmark span span {
-      display: inline-block;
-      animation: letter 0.55s cubic-bezier(.16, 1, .3, 1) both;
-      animation-delay: calc(2.15s + var(--i) * 0.05s);
-    }
-    @keyframes letter {
-      from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); }
-      to   { opacity: 1; transform: none; filter: none; }
-    }
-
-    /* ---------- Copy and links ---------- */
-    .tagline {
-      margin-top: 1.25rem;
-      font-size: clamp(1.05rem, 2.6vw, 1.2rem);
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 2rem;
-      list-style: none;
-      padding: 0;
-    }
-    .links a {
-      display: inline-block;
-      padding: 0.7rem 1.25rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
-    }
-    .links a:hover, .links a:focus-visible {
-      background: var(--ink);
-      color: var(--bg);
-      outline: none;
-      transform: translateY(-1px);
-    }
-    .links a.primary { background: var(--accent); border-color: var(--accent); color: #13223F; }
-    .links a.primary:hover, .links a.primary:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-    footer {
-      padding: 1.5rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .fade-up { animation: fade-up 0.7s cubic-bezier(.16, 1, .3, 1) both; }
-    .tagline.fade-up { animation-delay: 2.55s; }
-    nav.fade-up { animation-delay: 2.7s; }
-    .links.contact { margin-top: .9rem; animation-delay: 2.75s; }
-    .links.contact a { border: 0; padding: .65rem .5rem; color: var(--muted); font-weight: 500; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
-    .links.contact a:is(:hover, :focus-visible) { color: var(--bg); }
-    footer.fade-up   { animation-delay: 2.85s; }
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: none; }
-    }
-
-    .nowrap { white-space: nowrap; }
-    .flag {
-      display: inline-block;
-      width: 1.35em;
-      height: 0.9em;
-      margin-left: 0.4em;
-      vertical-align: -0.1em;
-      transform-origin: 0 50%;
-      animation: flag-in 0.9s cubic-bezier(.34, 1.56, .64, 1) 2.9s both;
-    }
-    .flag-edge { fill: none; stroke: var(--ink); stroke-opacity: 0.18; stroke-width: 0.8; }
-    @keyframes flag-in {
-      0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-      60%  { opacity: 1; transform: scale(1.08) rotate(4deg); }
-      100% { opacity: 1; transform: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
-      .shine, .anim { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <svg class="logo" viewBox="117 150 790 723" role="img" aria-labelledby="logo-title">
-      <title id="logo-title">Alpe logo</title>
-      <defs>
-        <clipPath id="clip-a">
-          <path clip-rule="evenodd" d="M512 170 L137 853 L887 853 Z M512 300.9 L402.7 500 L621.3 500 Z M368.1 563 L655.9 563 L815.1 853 L208.9 853 Z"/>
-        </clipPath>
-        <clipPath id="clip-base">
-          <rect x="100" y="100" width="824" height="753"/>
-        </clipPath>
-        <clipPath id="clip-gold">
-          <polygon points="348.5,853 424.2,766.4 473,738.3 509.6,779.8 546.2,735.9 599.8,766.4 675.5,853"/>
-        </clipPath>
-        <linearGradient id="shine-fade" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-opacity="0" stop-color="#fff"/>
-          <stop offset="0.5" stop-opacity="1" stop-color="#fff"/>
-          <stop offset="1" stop-opacity="0" stop-color="#fff"/>
-        </linearGradient>
-      </defs>
-
-      <g class="anim">
-      <!-- The A: two legs drawn like a pen stroke, then the crossbar -->
-      <g clip-path="url(#clip-a)">
-        <path class="leg leg-l" pathLength="1" d="M144.1 905.6 L555.3 156.5"/>
-        <path class="leg leg-r" pathLength="1" d="M468.7 156.5 L879.9 905.6"/>
-        <rect class="bar" x="290" y="498" width="444" height="67"/>
-      </g>
-
-      <!-- The mountain rises from the baseline, then the gold fills it -->
-      <g clip-path="url(#clip-base)">
-        <polygon class="mountain" points="512,626.1 305.8,853 718.2,853"/>
-        <polygon class="gold" points="348.5,853 424.2,766.4 473,738.3 509.6,779.8 546.2,735.9 599.8,766.4 675.5,853"/>
-      </g>
-      </g>
-
-      <!-- Once assembled, the pieces are swapped for the solid logo (crisper edges) -->
-      <g class="final">
-        <path class="ink" fill-rule="evenodd" d="M512 170 L137 853 L887 853 Z M512 300.9 L402.7 500 L621.3 500 Z M368.1 563 L655.9 563 L815.1 853 L208.9 853 Z"/>
-        <polygon class="ink" points="512,626.1 305.8,853 718.2,853"/>
-        <polygon class="peak" points="348.5,853 424.2,766.4 473,738.3 509.6,779.8 546.2,735.9 599.8,766.4 675.5,853"/>
-      </g>
-
-      <!-- A single glint across the gold -->
-      <g clip-path="url(#clip-gold)">
-        <polygon class="shine" fill="url(#shine-fade)" points="250,720 340,720 290,870 200,870"/>
-      </g>
-    </svg>
-
-    <h1 class="wordmark" aria-label="alpe games">
-      <span class="w1" aria-hidden="true"><span style="--i:0">a</span><span style="--i:1">l</span><span style="--i:2">p</span><span style="--i:3">e</span></span>
-      <span class="w2" aria-hidden="true"><span style="--i:5">g</span><span style="--i:6">a</span><span style="--i:7">m</span><span style="--i:8">e</span><span style="--i:9">s</span></span>
-    </h1>
-
-    <p class="tagline fade-up">Indie game studio <span class="nowrap">based in Italy<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+    <link rel="stylesheet" href="/home.css" />
+    <script defer src="/home.js"></script>
+  </head>
+  <body>
+    <div class="home">
+      <svg
+        class="art"
+        viewBox="0 0 1200 700"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <defs>
-          <clipPath id="flag-cloth"><path d="M0 2.2 C5 0.2 10 0.2 15 2.2 S25 4.2 30 2.2 V17.8 C25 19.8 20 19.8 15 17.8 S5 15.8 0 17.8 Z"/></clipPath>
-          <linearGradient id="flag-folds" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
-            <stop offset="0.25" stop-color="#000" stop-opacity="0.10"/>
-            <stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/>
-            <stop offset="0.75" stop-color="#000" stop-opacity="0.10"/>
-            <stop offset="1" stop-color="#fff" stop-opacity="0.22"/>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="var(--zenith)" />
+            <stop offset=".44" stop-color="var(--sky)" />
+            <stop offset=".77" stop-color="var(--glow)" />
+          </linearGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="var(--gold)" />
+            <stop offset="1" stop-color="var(--river)" />
+          </linearGradient>
+          <filter id="paper">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".6"
+              numOctaves="3"
+            />
+          </filter>
+          <path
+            id="pine"
+            d="M0 0-5 18-2 17-9 31-5 29-13 44-8 42-16 56-10 53-20 70-3 66-2 79H2L3 66 19 70 11 54 16 56 7 41 13 44 5 30 9 31 2 17 5 18Z"
+          />
+          <path id="spark" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12" />
+          <g id="massif">
+            <path
+              fill="var(--rock)"
+              d="M0 405 35 358 84 346 145 277 166 271 218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540H0Z"
+            />
+            <path
+              fill="var(--lit)"
+              d="M218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540 343 470 269 385 206 345 239 294 214 307 227 260 208 270Z"
+            />
+            <path
+              fill="var(--lightrock)"
+              d="m218 192 15 15 18 41 22 12 43 61 24 12 16 23-45-24-54-63 25 57-30-39 4 25-16-43 5-9zM375 350l28 38 59 44-42-20-45-46-19 18zM227 260l-19 10 5-42-32 64 18-14-25 45z"
+            />
+            <path
+              fill="var(--snowshade)"
+              d="m84 346 61-69 21-6 52-79-10 78-15 19 4-23-23 42-4-10-34 40 14-35-24 25 4-11z"
+            />
+            <path
+              fill="var(--snow)"
+              d="m218 192 15 15 18 41 22 12 43 61-26-26-7 1-19-26-14-3-7-21-9-6 6 36-15-23-17 17 8-54-18 28 9-22-35 47zM145 277l21-6-20 19-16 5zM340 333l16 23 19-6 28 38-25-20-6-9-20 9-5-17-31-30z"
+            />
+            <path
+              fill="var(--snow)"
+              opacity=".8"
+              d="m233 283 18 35-12-10-21 26 19-36zM159 303l-30 51 9-7 18-29 12-7zM277 310l25 30 29 18-35-13z"
+            />
+            <path
+              fill="var(--rock)"
+              opacity=".65"
+              d="m0 330 88 17 30 34 22-4 79 41 48 10 67 57 131 26 110 52H0Z"
+            />
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H1200V700H0Z" />
+        <g class="night-only" fill="#fff9cd" id="stars"></g>
+        <defs>
+          <radialGradient id="halo">
+            <stop stop-color="#fffad1" />
+            <stop offset="1" stop-color="#ffbb57" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="meteor">
+            <stop stop-color="#fff4cc" />
+            <stop offset="1" stop-color="#fff4cc" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <g clip-path="url(#flag-cloth)">
-          <rect width="10" height="20" fill="#009246"/>
-          <rect x="10" width="10" height="20" fill="#F7F7F5"/>
-          <rect x="20" width="10" height="20" fill="#CE2B37"/>
-          <rect width="30" height="20" fill="url(#flag-folds)"/>
+        <g class="night-only">
+          <g class="meteor">
+            <path fill="url(#meteor)" d="M715 135 875 50 715 139Z" />
+            <circle cx="715" cy="137" r="2" fill="#fffddd" />
+          </g>
         </g>
-        <path class="flag-edge" d="M0 2.2 C5 0.2 10 0.2 15 2.2 S25 4.2 30 2.2 V17.8 C25 19.8 20 19.8 15 17.8 S5 15.8 0 17.8 Z"/>
-      </svg></span><br>Developing Wildertide, a pirate adventure.</p>
-
-    <nav aria-label="Main" class="fade-up">
-      <ul class="links">
-        <li><a class="primary" href="/wildertide">Wildertide</a></li>
-        <li><a href="/blog">Blog</a></li>
-      </ul>
-    </nav>
-    <ul class="links contact fade-up">
-      <li><a href="https://x.com/alpegames" rel="me noopener">Follow on X</a></li>
-      <li><a href="mailto:hello@alpe.games">hello@alpe.games</a></li>
-    </ul>
-  </main>
-  <footer class="fade-up">© 2026 Alpe</footer>
-</body>
+        <g
+          class="day-only"
+          fill="none"
+          stroke="#304039"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        >
+          <g class="flock">
+            <g class="wings"><path d="M258 147q11-3 19 6 6-10 18-11" /></g>
+            <g class="wings"><path d="M221 171q8-2 14 4 4-8 13-9" /></g>
+            <g class="wings"><path d="M313 133q7-2 12 4 4-6 10-7" /></g>
+          </g>
+        </g>
+        <g class="day-only clouds" fill="#fffcf0" opacity=".8">
+          <path
+            d="M0 186 76 181 121 171 151 177 203 181 304 186ZM265 260l66-5 30-7 33 8 61 4zM834 203l75-7 28-7 70 9 130 5zM1060 131l86-8 54 4v4Z"
+          />
+        </g>
+        <g class="hills">
+          <path
+            fill="var(--haze)"
+            d="M0 330 270 299 347 347 383 332 421 362 450 357 501 402 558 424 603 412 649 421 719 367 743 374 793 322 811 325 855 293 998 356 1200 259V600H0Z"
+          />
+          <path
+            fill="var(--snow)"
+            opacity=".72"
+            d="m356 352 27-20 38 30-39-21-8 9-2-4zM697 396l22-29 24 7 50-52 18 3 44-32-53 53-10-14-33 42-9-2-12 15-18-11z"
+          />
+          <path
+            fill="var(--far)"
+            d="M0 390 260 315 356 381 390 387 441 425 491 430 552 467 594 456 620 466 690 417 719 415 779 379 811 381 922 332 1200 388V590H0Z"
+          />
+          <use href="#massif" transform="translate(0 60) scale(.96 .89)" />
+          <use
+            href="#massif"
+            transform="translate(1200 -24) scale(-1.04 1.07)"
+          />
+          <g class="summit-light">
+            <g transform="translate(209 231)">
+              <g class="flash">
+                <circle r="71" fill="url(#halo)" opacity=".74" />
+                <use href="#spark" fill="white" transform="scale(1.7)" />
+              </g>
+            </g>
+            <g transform="translate(973 181)">
+              <g class="flash">
+                <circle r="62" fill="url(#halo)" opacity=".74" />
+                <use href="#spark" fill="white" transform="scale(1.6)" />
+              </g>
+            </g>
+          </g>
+        </g>
+        <g class="valley">
+          <path
+            fill="var(--ridge)"
+            d="M0 296 86 354 114 356 176 414 247 430 301 465 339 469 439 512 550 528 668 514 759 496 813 463 857 459 899 428 943 420 1026 357 1091 334 1200 257V600H0Z"
+          />
+          <path fill="url(#water)" d="M358 507H848V629H358Z" />
+          <g fill="var(--gold)">
+            <path class="ripple" d="M475 518l229-5-86 7 36 2-97 2 37-5z" />
+            <path class="ripple" d="M582 538l73-3 26 3z" />
+            <path class="ripple" d="M483 549l132-3 40 4-67-1-23 4z" />
+            <path class="ripple" d="M540 566l146-5-14 3-76 2-12 4z" />
+          </g>
+          <path
+            id="wood"
+            fill="var(--wood)"
+            d="M0 348 120 388 274 466 418 493 583 516 467 519 559 541 324 590H0ZM1200 322 1060 386 934 444 816 468 664 509 786 515 625 530 820 536 764 578H1200Z"
+          />
+          <g id="trees0" fill="var(--wood)"></g>
+        </g>
+        <g class="woods">
+          <path
+            fill="var(--near)"
+            d="M0 394 162 457 262 501 458 540 531 547 341 569 581 590 820 548 712 541 858 516 1020 449 1200 380V700H0Z"
+          />
+          <g id="trees1" fill="var(--near)"></g>
+        </g>
+        <g class="front">
+          <path
+            fill="var(--base)"
+            d="M0 461Q225 543 430 588T840 573L1200 454V700H0Z"
+          />
+          <g id="trees2" fill="var(--base)"></g>
+        </g>
+        <g class="night-only" id="lights" fill="#ffdf84"></g>
+        <path filter="url(#paper)" opacity=".115" d="M0 0H1200V700H0Z" />
+      </svg>
+      <div class="actions" hidden>
+        <button class="play" aria-label="Replay scene">
+          <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" /></svg
+          ><span>Replay</span>
+        </button>
+        <button class="pause" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24">
+            <path class="bars" d="M9 6v12m6-12v12" />
+            <path class="resume" d="M7 5v14l12-7Z" />
+          </svg>
+        </button>
+        <button class="toggle" aria-label="Night mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="moon">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" /></svg
+          ><svg viewBox="0 0 24 24" class="day">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+            />
+          </svg>
+        </button>
+      </div>
+      <main class="brand">
+        <button class="mark" disabled aria-label="Animate Alpe Games">
+          <svg viewBox="0 0 128 116" aria-hidden="true">
+            <path
+              class="peak"
+              d="M9 106 64 10 119 106"
+              stroke="currentColor"
+              stroke-width="13"
+              stroke-linejoin="round"
+              fill="none"
+              pathLength="1"
+            />
+            <clipPath id="crop"><path d="M0 0H128V106H0Z" /></clipPath>
+            <g clip-path="url(#crop)">
+              <g class="orb" fill="var(--accent)">
+                <circle cx="64" cy="106" r="23" />
+                <path
+                  class="rays"
+                  d="M64 72v-7m-17 13-4-6m38 6 4-6"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+          </svg>
+        </button>
+        <h1>alpe games</h1>
+        <p>Indie game studio in Italy</p>
+      </main>
+      <footer>
+        <span>© 2026 Alpe</span>
+        <nav>
+          <a href="/blog">Blog</a
+          ><a href="https://x.com/alpegames" rel="me noopener">Follow on X ↗</a
+          ><a href="mailto:hello@alpe.games">hello@alpe.games</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
 </html>

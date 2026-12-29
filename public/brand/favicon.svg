@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <style>
+    .peak { stroke: #10332f }
+    .sun { color: #fb5926 }
+    @media (prefers-color-scheme: dark) {
+      .peak { stroke: #fff8e6 }
+      .sun { color: #ffda8b }
+    }
+  </style>
+  <path class="peak" d="M9 115 64 16 119 115" stroke-width="16" stroke-linejoin="round" fill="none"/>
+  <g class="sun">
+    <path d="M40 114a24 24 0 0 1 48 0Z" fill="currentColor"/>
+    <path d="M64 78v-9M48 83l-4-7m36 7 4-7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
