@@ -43,8 +43,17 @@
       }
     </script>
 
-    <link rel="icon" href="/favicon.ico?v=prima-luce" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="/brand/favicon.svg?v=prima-luce" sizes="any" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/favicon.ico?v=prima-luce"
+      sizes="16x16 32x32 48x48"
+    />
+    <link
+      rel="icon"
+      href="/brand/favicon.svg?v=prima-luce"
+      sizes="any"
+      type="image/svg+xml"
+    />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/brand/site.webmanifest" />
     <meta
@@ -84,198 +93,601 @@
   </head>
   <body>
     <div class="home">
-      <svg
-        class="art"
-        viewBox="0 0 1200 700"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="sky" x2="0" y2="1">
-            <stop stop-color="var(--zenith)" />
-            <stop offset=".44" stop-color="var(--sky)" />
-            <stop offset=".77" stop-color="var(--glow)" />
-          </linearGradient>
-          <linearGradient id="water" x2="0" y2="1">
-            <stop stop-color="var(--gold)" />
-            <stop offset="1" stop-color="var(--river)" />
-          </linearGradient>
-          <filter id="paper">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency=".6"
-              numOctaves="3"
-            />
-          </filter>
-          <path
-            id="pine"
-            d="M0 0-5 18-2 17-9 31-5 29-13 44-8 42-16 56-10 53-20 70-3 66-2 79H2L3 66 19 70 11 54 16 56 7 41 13 44 5 30 9 31 2 17 5 18Z"
-          />
-          <path id="spark" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12" />
-          <g id="massif">
+      <main>
+        <section id="top">
+          <svg
+            class="art"
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="var(--zenith)" />
+                <stop offset=".44" stop-color="var(--sky)" />
+                <stop offset=".77" stop-color="var(--glow)" />
+              </linearGradient>
+              <linearGradient id="water" x2="0" y2="1">
+                <stop stop-color="var(--gold)" />
+                <stop offset="1" stop-color="var(--river)" />
+              </linearGradient>
+              <filter id="paper">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".6"
+                  numOctaves="3"
+                />
+              </filter>
+              <path
+                id="pine"
+                d="M0 0-5 18-2 17-9 31-5 29-13 44-8 42-16 56-10 53-20 70-3 66-2 79H2L3 66 19 70 11 54 16 56 7 41 13 44 5 30 9 31 2 17 5 18Z"
+              />
+              <path id="spark" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12" />
+              <g id="massif">
+                <path
+                  fill="var(--rock)"
+                  d="M0 405 35 358 84 346 145 277 166 271 218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540H0Z"
+                />
+                <path
+                  fill="var(--lit)"
+                  d="M218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540 343 470 269 385 206 345 239 294 214 307 227 260 208 270Z"
+                />
+                <path
+                  fill="var(--lightrock)"
+                  d="m218 192 15 15 18 41 22 12 43 61 24 12 16 23-45-24-54-63 25 57-30-39 4 25-16-43 5-9zM375 350l28 38 59 44-42-20-45-46-19 18zM227 260l-19 10 5-42-32 64 18-14-25 45z"
+                />
+                <path
+                  fill="var(--snowshade)"
+                  d="m84 346 61-69 21-6 52-79-10 78-15 19 4-23-23 42-4-10-34 40 14-35-24 25 4-11z"
+                />
+                <path
+                  fill="var(--snow)"
+                  d="m218 192 15 15 18 41 22 12 43 61-26-26-7 1-19-26-14-3-7-21-9-6 6 36-15-23-17 17 8-54-18 28 9-22-35 47zM145 277l21-6-20 19-16 5zM340 333l16 23 19-6 28 38-25-20-6-9-20 9-5-17-31-30z"
+                />
+                <path
+                  fill="var(--snow)"
+                  opacity=".8"
+                  d="m233 283 18 35-12-10-21 26 19-36zM159 303l-30 51 9-7 18-29 12-7zM277 310l25 30 29 18-35-13z"
+                />
+                <path
+                  fill="var(--rock)"
+                  opacity=".65"
+                  d="m0 330 88 17 30 34 22-4 79 41 48 10 67 57 131 26 110 52H0Z"
+                />
+              </g>
+            </defs>
+            <path fill="url(#sky)" d="M0 0H1200V700H0Z" />
+            <g class="night-only" fill="#fff9cd" id="stars"></g>
+            <defs>
+              <radialGradient id="halo">
+                <stop stop-color="#fffad1" />
+                <stop offset="1" stop-color="#ffbb57" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="meteor">
+                <stop stop-color="#fff4cc" />
+                <stop offset="1" stop-color="#fff4cc" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g class="night-only">
+              <g class="meteor">
+                <path fill="url(#meteor)" d="M715 135 875 50 715 139Z" />
+                <circle cx="715" cy="137" r="2" fill="#fffddd" />
+              </g>
+            </g>
+            <g
+              class="day-only"
+              fill="none"
+              stroke="#304039"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <g class="flock">
+                <g class="wings"><path d="M258 147q11-3 19 6 6-10 18-11" /></g>
+                <g class="wings"><path d="M221 171q8-2 14 4 4-8 13-9" /></g>
+                <g class="wings"><path d="M313 133q7-2 12 4 4-6 10-7" /></g>
+              </g>
+            </g>
+            <g class="day-only clouds" fill="#fffcf0" opacity=".8">
+              <path
+                d="M0 186 76 181 121 171 151 177 203 181 304 186ZM265 260l66-5 30-7 33 8 61 4zM834 203l75-7 28-7 70 9 130 5zM1060 131l86-8 54 4v4Z"
+              />
+            </g>
+            <g class="hills">
+              <path
+                fill="var(--haze)"
+                d="M0 330 270 299 347 347 383 332 421 362 450 357 501 402 558 424 603 412 649 421 719 367 743 374 793 322 811 325 855 293 998 356 1200 259V600H0Z"
+              />
+              <path
+                fill="var(--snow)"
+                opacity=".72"
+                d="m356 352 27-20 38 30-39-21-8 9-2-4zM697 396l22-29 24 7 50-52 18 3 44-32-53 53-10-14-33 42-9-2-12 15-18-11z"
+              />
+              <path
+                fill="var(--far)"
+                d="M0 390 260 315 356 381 390 387 441 425 491 430 552 467 594 456 620 466 690 417 719 415 779 379 811 381 922 332 1200 388V590H0Z"
+              />
+              <use href="#massif" transform="translate(0 60) scale(.96 .89)" />
+              <use
+                href="#massif"
+                transform="translate(1200 -24) scale(-1.04 1.07)"
+              />
+              <g class="summit-light">
+                <g transform="translate(209 231)">
+                  <g class="flash">
+                    <circle r="71" fill="url(#halo)" opacity=".74" />
+                    <use href="#spark" fill="white" transform="scale(1.7)" />
+                  </g>
+                </g>
+                <g transform="translate(973 181)">
+                  <g class="flash">
+                    <circle r="62" fill="url(#halo)" opacity=".74" />
+                    <use href="#spark" fill="white" transform="scale(1.6)" />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g class="valley">
+              <path
+                fill="var(--ridge)"
+                d="M0 296 86 354 114 356 176 414 247 430 301 465 339 469 439 512 550 528 668 514 759 496 813 463 857 459 899 428 943 420 1026 357 1091 334 1200 257V600H0Z"
+              />
+              <path fill="url(#water)" d="M358 507H848V629H358Z" />
+              <g fill="var(--gold)">
+                <path class="ripple" d="M475 518l229-5-86 7 36 2-97 2 37-5z" />
+                <path class="ripple" d="M582 538l73-3 26 3z" />
+                <path class="ripple" d="M483 549l132-3 40 4-67-1-23 4z" />
+                <path class="ripple" d="M540 566l146-5-14 3-76 2-12 4z" />
+              </g>
+              <path
+                id="wood"
+                fill="var(--wood)"
+                d="M0 348 120 388 274 466 418 493 583 516 467 519 559 541 324 590H0ZM1200 322 1060 386 934 444 816 468 664 509 786 515 625 530 820 536 764 578H1200Z"
+              />
+              <g id="trees0" fill="var(--wood)"></g>
+            </g>
+            <g class="woods">
+              <path
+                fill="var(--near)"
+                d="M0 394 162 457 262 501 458 540 531 547 341 569 581 590 820 548 712 541 858 516 1020 449 1200 380V700H0Z"
+              />
+              <g id="trees1" fill="var(--near)"></g>
+            </g>
+            <g class="front">
+              <path
+                fill="var(--base)"
+                d="M0 461Q225 543 430 588T840 573L1200 454V700H0Z"
+              />
+              <g id="trees2" fill="var(--base)"></g>
+              <defs>
+                <linearGradient id="outlet" x2="0" y2="1">
+                  <stop stop-color="var(--river)" stop-opacity="0" />
+                  <stop offset=".45" stop-color="var(--river)" />
+                  <stop offset="1" stop-color="var(--current)" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#outlet)"
+                d="M491 574L610 567Q671 590 618 613Q540 639 661 653Q780 667 774 702H688Q733 683 611 669Q440 647 584 602Z"
+              />
+            </g>
+            <g class="night-only" id="lights" fill="#ffdf84"></g>
+            <path filter="url(#paper)" opacity=".075" d="M0 0H1200V700H0Z" />
+          </svg>
+          <div class="actions" hidden>
+            <button class="play" aria-label="Replay scene">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" /></svg
+              ><span>Replay</span>
+            </button>
+            <button class="pause" aria-label="Pause animation">
+              <svg viewBox="0 0 24 24">
+                <path class="bars" d="M9 6v12m6-12v12" />
+                <path class="resume" d="M7 5v14l12-7Z" />
+              </svg>
+            </button>
+            <button class="toggle" aria-label="Night mode" aria-pressed="false">
+              <svg viewBox="0 0 24 24" class="moon">
+                <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" /></svg
+              ><svg viewBox="0 0 24 24" class="day">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="brand">
+            <button class="mark" disabled aria-label="Animate Alpe Games">
+              <svg viewBox="0 0 128 116" aria-hidden="true">
+                <path
+                  class="peak"
+                  d="M9 106 64 10 119 106"
+                  stroke="currentColor"
+                  stroke-width="13"
+                  stroke-linejoin="round"
+                  fill="none"
+                  pathLength="1"
+                />
+                <clipPath id="crop"><path d="M0 0H128V106H0Z" /></clipPath>
+                <g clip-path="url(#crop)">
+                  <g class="orb" fill="var(--accent)">
+                    <circle cx="64" cy="106" r="23" />
+                    <path
+                      class="rays"
+                      d="M64 72v-7m-17 13-4-6m38 6 4-6"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </button>
+            <h1>alpe games</h1>
+            <p>Indie game studio in Italy</p>
+          </div>
+          <a class="down" href="#studio">Explore the studio <span>↓</span></a>
+        </section>
+        <section id="studio" aria-label="Our studio">
+          <svg
+            class="banks"
+            viewBox="0 0 1200 650"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="stream" x2="0" y2="1">
+                <stop stop-color="var(--current)" />
+                <stop offset=".22" stop-color="var(--pool)" />
+                <stop offset=".62" stop-color="#237984" />
+                <stop offset="1" stop-color="#085568" />
+              </linearGradient>
+              <radialGradient id="hearth">
+                <stop stop-color="#ffad48" stop-opacity=".52" />
+                <stop offset="1" stop-color="#ffad48" stop-opacity="0" />
+              </radialGradient>
+            </defs>
             <path
-              fill="var(--rock)"
-              d="M0 405 35 358 84 346 145 277 166 271 218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540H0Z"
+              fill="url(#stream)"
+              d="M688 -1H774Q1010 43 888 107Q820 143 767 175Q710 217 960 265Q1238 313 1055 417Q979 453 1025 487L1200 572V650H0V580Q369 520 682 466Q1014 411 820 339Q560 244 689 157Q714 136 833 92Q928 51 688 -1"
             />
+            <g
+              fill="none"
+              stroke="#fff4cc"
+              stroke-linecap="round"
+              opacity=".45"
+            >
+              <path
+                d="M780 13Q972 55 833 117M756 196Q726 223 858 250M740 266Q783 300 946 327M1010 385Q1001 417 931 440M781 490l-170 24m242-4-104 11"
+                stroke-width="2"
+              />
+              <path
+                d="M801 134Q617 205 771 263M833 282Q1030 323 1063 363M988 446l-115 31M638 536l-228 34"
+                stroke-width="4"
+                opacity=".5"
+              />
+            </g>
+            <g id="riverbank"></g>
+            <g fill="#e1fff6" opacity=".52" class="foam">
+              <path
+                d="m485 548 182-13-93 12 23 3zm266-23 160-17-87 14 53 5zm-89 42 160-15-61 13 112 4z"
+              />
+            </g>
+          </svg>
+          <svg class="cottage" viewBox="0 0 360 295" aria-hidden="true">
+            <defs>
+              <linearGradient id="larch" x2="0" y2="1">
+                <stop stop-color="#4c2921" />
+                <stop offset=".76" stop-color="#ae5d30" />
+                <stop offset="1" stop-color="#743b26" />
+              </linearGradient>
+              <linearGradient id="lamplight" x2="0" y2="1">
+                <stop stop-color="#ffab42" />
+                <stop offset="1" stop-color="#fff5b1" />
+              </linearGradient>
+              <g id="chalet-window">
+                <path d="M-9 0h8v27h-8zM23 0h8v27h-8z" fill="#61341f" />
+                <rect
+                  width="22"
+                  height="27"
+                  fill="url(#lamplight)"
+                  stroke="#392324"
+                  stroke-width="4"
+                />
+                <path
+                  d="M11 0v27M0 12h22"
+                  stroke="#743e25"
+                  stroke-width="2.4"
+                />
+                <circle cx="11" cy="14" r="32" fill="url(#hearth)" />
+              </g>
+              <pattern
+                id="railings"
+                width="11"
+                height="20"
+                patternUnits="userSpaceOnUse"
+                y="185"
+              >
+                <path fill="#bf713b" d="M1 0h8l-1 6-2 2 3 4v8H1v-8l3-4-2-2z" />
+              </pattern>
+            </defs>
+            <g fill="var(--wood)">
+              <use href="#pine" transform="translate(67 81) scale(2.1)" />
+              <use href="#pine" transform="translate(99 46) scale(2.65)" />
+              <use href="#pine" transform="translate(274 72) scale(2.45)" />
+              <use href="#pine" transform="translate(315 43) scale(3)" />
+            </g>
             <path
-              fill="var(--lit)"
-              d="M218 192 233 207 251 248 273 260 316 321 340 333 356 356 375 350 403 388 462 432 534 480 600 540 343 470 269 385 206 345 239 294 214 307 227 260 208 270Z"
+              fill="var(--near)"
+              d="m22 244 55-16 210-13 57 43-65 13-145-2z"
             />
+            <ellipse cx="176" cy="184" rx="157" ry="104" fill="url(#hearth)" />
             <path
-              fill="var(--lightrock)"
-              d="m218 192 15 15 18 41 22 12 43 61 24 12 16 23-45-24-54-63 25 57-30-39 4 25-16-43 5-9zM375 350l28 38 59 44-42-20-45-46-19 18zM227 260l-19 10 5-42-32 64 18-14-25 45z"
+              class="smoke"
+              d="M235 64C237 43 198 55 206 32S247 21 251 2"
+              stroke="#f8e9cd"
+              stroke-linecap="round"
+              fill="none"
+              stroke-width="8"
             />
+            <path fill="#2a2123" d="m46 247 165-23 96 10-53 20-142 7z" />
+            <!-- Masonry and the recessed entrance -->
+            <path fill="#a28d75" d="M67 200h151v47H67z" />
+            <path fill="#5b5150" d="m218 200 65-10v46l-65 11z" />
             <path
-              fill="var(--snowshade)"
-              d="m84 346 61-69 21-6 52-79-10 78-15 19 4-23-23 42-4-10-34 40 14-35-24 25 4-11z"
+              stroke="#57443b"
+              fill="none"
+              stroke-width="2.5"
+              d="M67 219h151M67 234h151M80 207v12m33 0v15m-26 0v13m80-40v12m34 0v15m-25 0v13"
             />
-            <path
-              fill="var(--snow)"
-              d="m218 192 15 15 18 41 22 12 43 61-26-26-7 1-19-26-14-3-7-21-9-6 6 36-15-23-17 17 8-54-18 28 9-22-35 47zM145 277l21-6-20 19-16 5zM340 333l16 23 19-6 28 38-25-20-6-9-20 9-5-17-31-30z"
+            <path fill="#352325" d="M125 247v-33q16-10 32 0v33z" />
+            <path fill="#854b32" d="M130 247v-31h22v31z" />
+            <path fill="url(#lamplight)" d="M134 217h14v11h-14z" />
+            <path fill="#b09a80" d="M124 245h34l10 11h-55z" />
+            <path stroke="#56423b" stroke-width="3" d="M120 250h42m-48 6h54" />
+            <use
+              href="#chalet-window"
+              transform="translate(88 215) scale(.8)"
             />
+            <use
+              href="#chalet-window"
+              transform="translate(178 215) scale(.8)"
+            />
+            <use
+              href="#chalet-window"
+              transform="translate(240 212) skewY(-9) scale(.72)"
+            />
+            <!-- Timber gable and exposed beams -->
+            <path fill="url(#larch)" d="M57 202v-57l84-72 84 72v57z" />
+            <path fill="#502e28" d="m225 145 63-11v58l-63 10z" />
             <path
-              fill="var(--snow)"
+              stroke="#522c22"
+              stroke-width="2.5"
               opacity=".8"
-              d="m233 283 18 35-12-10-21 26 19-36zM159 303l-30 51 9-7 18-29 12-7zM277 310l25 30 29 18-35-13z"
+              d="M106 113h70m-85 12h100M77 137h128M59 149h165M58 161h165M57 173h168M57 185h168"
             />
             <path
-              fill="var(--rock)"
-              opacity=".65"
-              d="m0 330 88 17 30 34 22-4 79 41 48 10 67 57 131 26 110 52H0Z"
+              fill="none"
+              stroke="#412522"
+              stroke-width="7"
+              d="M65 143v60m151-61v61m-75-117v57m-64-4h128m-106-30 20 30m64-30-20 30"
             />
-          </g>
-        </defs>
-        <path fill="url(#sky)" d="M0 0H1200V700H0Z" />
-        <g class="night-only" fill="#fff9cd" id="stars"></g>
-        <defs>
-          <radialGradient id="halo">
-            <stop stop-color="#fffad1" />
-            <stop offset="1" stop-color="#ffbb57" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="meteor">
-            <stop stop-color="#fff4cc" />
-            <stop offset="1" stop-color="#fff4cc" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <g class="night-only">
-          <g class="meteor">
-            <path fill="url(#meteor)" d="M715 135 875 50 715 139Z" />
-            <circle cx="715" cy="137" r="2" fill="#fffddd" />
-          </g>
-        </g>
-        <g
-          class="day-only"
-          fill="none"
-          stroke="#304039"
-          stroke-width="2.4"
-          stroke-linecap="round"
-        >
-          <g class="flock">
-            <g class="wings"><path d="M258 147q11-3 19 6 6-10 18-11" /></g>
-            <g class="wings"><path d="M221 171q8-2 14 4 4-8 13-9" /></g>
-            <g class="wings"><path d="M313 133q7-2 12 4 4-6 10-7" /></g>
-          </g>
-        </g>
-        <g class="day-only clouds" fill="#fffcf0" opacity=".8">
-          <path
-            d="M0 186 76 181 121 171 151 177 203 181 304 186ZM265 260l66-5 30-7 33 8 61 4zM834 203l75-7 28-7 70 9 130 5zM1060 131l86-8 54 4v4Z"
-          />
-        </g>
-        <g class="hills">
-          <path
-            fill="var(--haze)"
-            d="M0 330 270 299 347 347 383 332 421 362 450 357 501 402 558 424 603 412 649 421 719 367 743 374 793 322 811 325 855 293 998 356 1200 259V600H0Z"
-          />
-          <path
-            fill="var(--snow)"
-            opacity=".72"
-            d="m356 352 27-20 38 30-39-21-8 9-2-4zM697 396l22-29 24 7 50-52 18 3 44-32-53 53-10-14-33 42-9-2-12 15-18-11z"
-          />
-          <path
-            fill="var(--far)"
-            d="M0 390 260 315 356 381 390 387 441 425 491 430 552 467 594 456 620 466 690 417 719 415 779 379 811 381 922 332 1200 388V590H0Z"
-          />
-          <use href="#massif" transform="translate(0 60) scale(.96 .89)" />
-          <use
-            href="#massif"
-            transform="translate(1200 -24) scale(-1.04 1.07)"
-          />
-          <g class="summit-light">
-            <g transform="translate(209 231)">
-              <g class="flash">
-                <circle r="71" fill="url(#halo)" opacity=".74" />
-                <use href="#spark" fill="white" transform="scale(1.7)" />
-              </g>
-            </g>
-            <g transform="translate(973 181)">
-              <g class="flash">
-                <circle r="62" fill="url(#halo)" opacity=".74" />
-                <use href="#spark" fill="white" transform="scale(1.6)" />
-              </g>
-            </g>
-          </g>
-        </g>
-        <g class="valley">
-          <path
-            fill="var(--ridge)"
-            d="M0 296 86 354 114 356 176 414 247 430 301 465 339 469 439 512 550 528 668 514 759 496 813 463 857 459 899 428 943 420 1026 357 1091 334 1200 257V600H0Z"
-          />
-          <path fill="url(#water)" d="M358 507H848V629H358Z" />
-          <g fill="var(--gold)">
-            <path class="ripple" d="M475 518l229-5-86 7 36 2-97 2 37-5z" />
-            <path class="ripple" d="M582 538l73-3 26 3z" />
-            <path class="ripple" d="M483 549l132-3 40 4-67-1-23 4z" />
-            <path class="ripple" d="M540 566l146-5-14 3-76 2-12 4z" />
-          </g>
-          <path
-            id="wood"
-            fill="var(--wood)"
-            d="M0 348 120 388 274 466 418 493 583 516 467 519 559 541 324 590H0ZM1200 322 1060 386 934 444 816 468 664 509 786 515 625 530 820 536 764 578H1200Z"
-          />
-          <g id="trees0" fill="var(--wood)"></g>
-        </g>
-        <g class="woods">
-          <path
-            fill="var(--near)"
-            d="M0 394 162 457 262 501 458 540 531 547 341 569 581 590 820 548 712 541 858 516 1020 449 1200 380V700H0Z"
-          />
-          <g id="trees1" fill="var(--near)"></g>
-        </g>
-        <g class="front">
-          <path
-            fill="var(--base)"
-            d="M0 461Q225 543 430 588T840 573L1200 454V700H0Z"
-          />
-          <g id="trees2" fill="var(--base)"></g>
-        </g>
-        <g class="night-only" id="lights" fill="#ffdf84"></g>
-        <path filter="url(#paper)" opacity=".115" d="M0 0H1200V700H0Z" />
-      </svg>
-      <div class="actions" hidden>
-        <button class="play" aria-label="Replay scene">
-          <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" /></svg
-          ><span>Replay</span>
-        </button>
-        <button class="pause" aria-label="Pause animation">
-          <svg viewBox="0 0 24 24">
-            <path class="bars" d="M9 6v12m6-12v12" />
-            <path class="resume" d="M7 5v14l12-7Z" />
-          </svg>
-        </button>
-        <button class="toggle" aria-label="Night mode" aria-pressed="false">
-          <svg viewBox="0 0 24 24" class="moon">
-            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" /></svg
-          ><svg viewBox="0 0 24 24" class="day">
-            <circle cx="12" cy="12" r="4" />
             <path
-              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+              fill="#ffdb83"
+              stroke="#392121"
+              stroke-width="5"
+              d="m141 106 11 11-11 11-11-11z"
             />
+            <use href="#chalet-window" x="83" y="151" />
+            <use href="#chalet-window" x="130" y="151" />
+            <use href="#chalet-window" x="177" y="151" />
+            <use
+              href="#chalet-window"
+              transform="translate(242 151) skewY(-9) scale(.8)"
+            />
+            <!-- Deep snow-capped eaves and stone chimney -->
+            <path
+              fill="#332629"
+              d="m27 158 114-96 92-10 84 88-64 17-112-76-110 87z"
+            />
+            <path fill="#744334" d="m141 68 90-11 82 75-62 13z" />
+            <path fill="#b8ccce" d="m141 65 87-13 86 79-46 6-9-5-9 9z" />
+            <path
+              fill="#fff3d8"
+              d="M26 153q-3-7 9-14l96-79 13-4 82-8 12 4 72 69-37-4-17 6-18-8-16 6-82-52-96 78z"
+            />
+            <path
+              fill="#ad6740"
+              d="M25 154 141 62l115 83-3 10-112-80-112 88z"
+            />
+            <path
+              stroke="#361f1d"
+              stroke-width="5"
+              d="M40 159 141 82l99 72"
+              fill="none"
+            />
+            <path fill="#947862" d="M224 88V52h17v44z" />
+            <path fill="#56454a" d="M241 96V52l8-5v42z" />
+            <path fill="#352a2c" d="M220 47l32-2v9l-32 3z" />
+            <path fill="#fff3d8" d="M218 48q4-8 17-6l12-1 7 5z" />
+            <!-- Carved balcony -->
+            <path
+              fill="#382222"
+              d="M48 198h186v10H48zm16 10h15l-15 13zm153 0h-15l15 13z"
+            />
+            <path fill="url(#railings)" d="M49 183h183v17H49z" />
+            <path fill="#532923" d="M44 180h193v7H44z" />
+            <path fill="#eaa766" d="M44 180h193v3H44zM48 198h186v3H48z" />
+            <path fill="#372525" d="m234 198 57-10v7l-57 13z" />
+            <g fill="var(--base)">
+              <use href="#pine" transform="translate(35 149) scale(1.48)" />
+              <use href="#pine" transform="translate(290 114) scale(2.1)" />
+              <use href="#pine" transform="translate(332 161) scale(1.42)" />
+            </g>
           </svg>
-        </button>
-      </div>
-      <main class="brand">
-        <button class="mark" disabled aria-label="Animate Alpe Games">
-          <svg viewBox="0 0 128 116" aria-hidden="true">
+
+          <div class="copy">
+            <div class="eyebrow"><i></i> Our studio</div>
+            <h2>Small studio.<br />Big imagination<span>.</span></h2>
+            <p>
+              We’re Alpe Games, an indie studio in Italy. We’ve got a soft spot
+              for isometric games, but a great game can win us over from any
+              angle.
+            </p>
+            <p>
+              A good beer, the right company, and your favourite game. That’s
+              our idea of a perfect night in.
+            </p>
+            <a href="#game" class="textlink">Meet our first game　↓</a>
+          </div>
+        </section>
+        <section id="game" aria-label="Wildertide">
+          <div class="sea" aria-hidden="true">
+            <svg class="tide" viewBox="0 0 1200 700" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="depth" x2=".28" y2="1">
+                  <stop stop-color="#106775" />
+                  <stop offset=".45" stop-color="#12566a" />
+                  <stop offset="1" stop-color="#061720" />
+                </linearGradient>
+                <radialGradient id="shoal">
+                  <stop stop-color="#49d6be" stop-opacity=".75" />
+                  <stop offset="1" stop-color="#188699" stop-opacity="0" />
+                </radialGradient>
+                <pattern
+                  id="ripples"
+                  width="270"
+                  height="123"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    fill="#9cf9e3"
+                    opacity=".22"
+                    d="M11 45q30-11 65 0-22-5-65 0M173 76q32-11 62-4-25-3-62 4M93 110l37-5-12 4 35 1zM157 22l42-4-17 4z"
+                  />
+                </pattern>
+              </defs>
+              <path fill="url(#depth)" d="M0 0H1200V700H0Z" />
+              <ellipse cx="903" cy="292" rx="475" ry="322" fill="url(#shoal)" />
+              <path fill="url(#ripples)" d="M0 0H1200V650H0Z" />
+              <g
+                fill="none"
+                stroke="#ffe0a2"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                opacity=".7"
+              >
+                <path
+                  stroke-dasharray="4 11"
+                  d="M654 72C696 234 1109 89 1133 244S927 521 802 526 633 479 657 451Q688 420 710 456T622 571"
+                />
+                <path stroke-width="5" d="m603 562 22 26m-27-4 32-19" />
+              </g>
+              <path filter="url(#paper)" opacity=".13" d="M0 0H1200V700H0Z" />
+            </svg>
+            <svg class="sloop" viewBox="0 0 490 440">
+              <g fill="#e1fff4" opacity=".58">
+                <path
+                  d="M44 344q61-17 136-9l-96 5 38 3zm65 32 154-14-42 9 84 1zm184-29 153-17-45 9 36 2zM214 402l89-12-29 9z"
+                />
+              </g>
+              <g class="hull">
+                <path
+                  fill="#072638"
+                  d="M88 276l42 9 16 22 166-6 69-30-31 50-64 27-134-3-40-18z"
+                />
+                <path
+                  fill="#a34930"
+                  d="m117 317 98 9 117-10 29-19-24 26-59 16-121-3z"
+                />
+                <path
+                  stroke="#ecad5d"
+                  stroke-width="6"
+                  fill="none"
+                  d="m93 279 39 8 15 20 166-5 75-38 44-27"
+                />
+                <path
+                  fill="none"
+                  stroke="#132b33"
+                  stroke-width="3"
+                  d="M95 279 230 58 398 259M212 308l21-279M161 291 127 110"
+                />
+                <path
+                  fill="none"
+                  stroke="#512e28"
+                  stroke-width="8"
+                  d="m213 308 20-271M161 291 127 110"
+                />
+                <path
+                  fill="#fb6239"
+                  d="M229 37c-36-17-53 16-101-4l26 22-18 17c37 6 62-27 92-10zM126 109l-47 20 52-5z"
+                />
+                <path
+                  fill="#d09959"
+                  d="M103 157l68-17q-26 82 7 125l-82 11q-20-52 7-119"
+                />
+                <path
+                  fill="#ffe5ab"
+                  d="M103 157l63-13q-27 73-3 109l-67 23q-20-52 7-119"
+                />
+                <path
+                  fill="#c98149"
+                  d="M158 109l141-22q-36 93 9 169l-147 30q-43-91-3-177"
+                />
+                <path
+                  fill="#fff1cd"
+                  d="M158 109l141-22q-49 90-14 154l-124 45q-43-91-3-177"
+                />
+                <path
+                  fill="#f3c383"
+                  d="M158 109q-22 70 3 177-43-91-3-177M245 238l27-7-6-23-26 9z"
+                />
+                <path
+                  fill="#fff1cd"
+                  d="M311 134q67 47 77 112l-65 22q-32-53-12-134"
+                />
+                <path
+                  fill="#f2bc71"
+                  d="M311 134q67 47 77 112l-65 22 48-31q-17-63-60-103"
+                />
+                <path
+                  fill="#184658"
+                  d="M210 146q4 33 32 31-27 8-29 41-7-31-34-31 28-8 31-41"
+                />
+                <path
+                  stroke="#492e26"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  d="m143 111 164-26M92 159l83-20"
+                />
+                <g fill="#ffc676">
+                  <circle cx="161" cy="318" r="4" />
+                  <circle cx="186" cy="319" r="4" />
+                  <circle cx="211" cy="319" r="4" />
+                </g>
+              </g>
+              <path
+                fill="#b8f1db"
+                d="M83 349q123-6 240-17l-26 10 92-8-74 17-120 6 37-6z"
+              />
+            </svg>
+          </div>
+
+          <div class="gamecopy">
+            <div class="eyebrow"><i></i> In development</div>
+            <h2>Wildertide</h2>
+            <p>
+              Uncle Jeff left you a patched-up ship, five old sea dogs and a
+              very large X in the sand. Your crew would rather you didn’t dig.
+            </p>
+            <a class="discover" href="/wildertide">Discover Wildertide　↗</a>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a href="#top" class="mini"
+          ><svg viewBox="0 0 128 116" aria-hidden="true">
             <path
               class="peak"
               d="M9 106 64 10 119 106"
@@ -285,8 +697,8 @@
               fill="none"
               pathLength="1"
             />
-            <clipPath id="crop"><path d="M0 0H128V106H0Z" /></clipPath>
-            <g clip-path="url(#crop)">
+            <clipPath id="miniCrop"><path d="M0 0H128V106H0Z" /></clipPath>
+            <g clip-path="url(#miniCrop)">
               <g class="orb" fill="var(--accent)">
                 <circle cx="64" cy="106" r="23" />
                 <path
@@ -300,17 +712,17 @@
               </g>
             </g>
           </svg>
-        </button>
-        <h1>alpe games</h1>
-        <p>Indie game studio in Italy</p>
-      </main>
-      <footer>
-        <span>© 2026 Alpe</span>
+          alpe games</a
+        >
         <nav>
-          <a href="/blog">Blog</a
-          ><a href="https://x.com/alpegames" rel="me noopener">Follow on X ↗</a
-          ><a href="mailto:hello@alpe.games">hello@alpe.games</a>
+          <a href="mailto:hello@alpe.games">hello@alpe.games</a
+          ><a href="https://x.com/alpegames">X ↗</a
+          ><a href="https://bsky.app/profile/alpe.games">Bluesky ↗</a>
         </nav>
+        <div class="legal">
+          <span>© 2026 Alpe</span><a href="/privacy">Privacy</a
+          ><a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </div>
   </body>

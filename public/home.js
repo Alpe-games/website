@@ -245,5 +245,63 @@
     );
   }
   q(".play").onclick = q(".mark").onclick = replay;
+  const channel = q(".banks>path");
+  const wide = channel.getAttribute("d");
+  const compact = matchMedia("(max-width:680px)");
+  function fit() {
+    channel.setAttribute(
+      "d",
+      compact.matches
+        ? "M688 -1H774C848 41 547 62 830 127Q1020 166 979 223Q912 255 1097 314Q1230 350 1150 445L1200 572V650H0V580Q340 528 680 484Q1140 404 920 320Q795 260 919 204Q929 176 763 141C446 73 754 33 688 -1"
+        : wide,
+    );
+  }
+  fit();
+  compact.addEventListener("change", fit);
+  const riverbank = q("#riverbank");
+  for (const [x, y, size] of [
+    [648, 76, 0.8],
+    [590, 140, 1.3],
+    [619, 150, 0.9],
+    [675, 322, 1.2],
+    [712, 344, 0.65],
+    [1110, 237, 1.8],
+    [1160, 251, 2.4],
+    [1135, 245, 1.5],
+    [1083, 486, 1.25],
+    [1117, 484, 1.9],
+    [1180, 556, 2.3],
+    [451, 491, 1.2],
+    [507, 470, 0.82],
+    [489, 480, 0.66],
+  ]) {
+    riverbank.insertAdjacentHTML(
+      "beforeend",
+      '<use href="#pine" fill="var(--near)" transform="translate(' +
+        x +
+        " " +
+        (y - size * 68) +
+        ") scale(" +
+        size +
+        ')"/>',
+    );
+  }
+
+  const game = q("#game"),
+    sea = q(".sea");
+  function drift() {
+    if (motion.matches || root.classList.contains("still")) return;
+    const t = Math.max(
+      0,
+      Math.min(
+        1,
+        (innerHeight - game.getBoundingClientRect().top) /
+          (innerHeight + game.offsetHeight),
+      ),
+    );
+    sea.style.transform = "scale(" + (1.13 - 0.13 * t) + ")";
+  }
+  window.addEventListener("scroll", drift, { passive: true });
+  drift();
   if (!motion.matches) replay();
 })();
