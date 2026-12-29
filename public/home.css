@@ -486,7 +486,7 @@ body {
   position: relative;
   isolation: isolate;
   color: #fff4db;
-  height: max(570px, 54vw);
+  height: max(620px, calc(54vw + 60px));
   background: var(--base);
 }
 .banks,
@@ -509,7 +509,7 @@ body {
 .gamecopy {
   position: absolute;
   left: 8%;
-  top: 44%;
+  top: 40%;
   transform: translateY(-50%);
   width: 42%;
 }
