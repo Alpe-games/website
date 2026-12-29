@@ -416,6 +416,44 @@
                 />
                 <circle cx="11" cy="14" r="32" fill="url(#hearth)" />
               </g>
+              <!-- Shared portrait for the studio and Wildertide -->
+              <g id="developer">
+                <path d="M-14 3Q-19-15-6-17Q10-22 16-10L14 3Z" fill="#33232a" />
+                <path
+                  d="M-12 0V-8L-5-13L12-9L14-2L18 2L14 4Q13 16 3 16Q-10 15-12 0"
+                  fill="var(--skin)"
+                  stroke="#33232a"
+                  stroke-width="2"
+                />
+                <path
+                  d="M-13 0V-13L-5-19L-5-16L7-20L15-14L17-8L4-12L-7-8L-9 1Z"
+                  fill="#32232a"
+                />
+                <path
+                  d="M-11-3Q-7 9 2 6Q10 3 15 6Q13 18 2 18Q-12 18-13 0Z"
+                  fill="#402529"
+                />
+                <path
+                  d="M3 9Q7 11 11 8"
+                  stroke="#fff4dd"
+                  stroke-linecap="round"
+                  stroke-width="1.7"
+                  fill="none"
+                />
+                <ellipse cx="-12" cy="1" rx="3.3" ry="4" fill="var(--skin)" />
+                <path
+                  d="M-5-5L0-6M9-6L12-5"
+                  stroke="#30222a"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M-2-2v2m13-2v2"
+                  stroke="#261d26"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </g>
               <pattern
                 id="railings"
                 width="11"
@@ -525,6 +563,82 @@
             <path fill="#56454a" d="M241 96V52l8-5v42z" />
             <path fill="#352a2c" d="M220 47l32-2v9l-32 3z" />
             <path fill="#fff3d8" d="M218 48q4-8 17-6l12-1 7 5z" />
+            <!-- Behind the balcony rail -->
+            <g transform="translate(128 147)" class="brewer">
+              <path
+                d="M-14 40L-13 22Q-12 12 0 12T15 22L17 40Z"
+                fill="#14645f"
+                stroke="#1b2229"
+                stroke-width="2.5"
+              />
+              <path
+                d="M-13 21l-5 11 11 1"
+                fill="none"
+                stroke="#18242b"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <path
+                d="M-13 21l-5 11 11 1"
+                fill="none"
+                stroke="#287974"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path d="M-4 17v20" stroke="#83af98" stroke-width="1.5" />
+              <circle cx="-6" cy="33" r="4" fill="var(--skin)" />
+              <g class="sip-head"><use href="#developer" /></g>
+              <g class="tankard">
+                <path
+                  d="M13 27L23 19"
+                  fill="none"
+                  stroke="#172c31"
+                  stroke-linecap="round"
+                  stroke-width="12"
+                />
+                <path
+                  d="M13 27L23 19"
+                  fill="none"
+                  stroke="#348578"
+                  stroke-linecap="round"
+                  stroke-width="8"
+                />
+                <path
+                  d="M30 12H21Q18 12 18 16V21Q18 24 22 24H30"
+                  fill="none"
+                  stroke="#ffe0a2"
+                  stroke-width="3"
+                />
+                <rect
+                  x="27"
+                  y="6"
+                  width="19"
+                  height="24"
+                  rx="3"
+                  fill="#e99412"
+                  stroke="#502d1d"
+                  stroke-width="2"
+                />
+                <path fill="#ffc632" d="M29 9H39V28H29Z" />
+                <path
+                  d="M32 13v11m-5 4h19"
+                  stroke="#fff4c4"
+                  stroke-width="2.6"
+                />
+                <path
+                  fill="#fffbed"
+                  d="M26 9Q22 3 29 3Q32-4 39 1Q46-1 48 5Q49 10 44 10V15Q40 18 40 14V9Z"
+                />
+                <circle
+                  cx="21"
+                  cy="18"
+                  r="4.3"
+                  fill="var(--skin)"
+                  stroke="#45261f"
+                  stroke-width="1.4"
+                />
+              </g>
+            </g>
             <!-- Carved balcony -->
             <path
               fill="#382222"
@@ -549,12 +663,12 @@
               studio based in Italy.
             </p>
             <p>
-              I have a soft spot for isometric games, but a great game can
-              win me over from any angle.
+              I have a soft spot for isometric games, but a great game can win
+              me over from any angle.
             </p>
             <p>
-              Give me a good beer, the right company, and my favourite game,
-              and I’m exactly where I want to be.
+              Give me a good beer, the right company, and my favourite game, and
+              I’m exactly where I want to be.
             </p>
             <a href="#game" class="textlink">Meet Wildertide　↓</a>
           </div>
@@ -751,6 +865,83 @@
               <g transform="translate(-45 118)">
                 <g class="hero-ship">
                   <use href="#cutter" />
+                  <!-- The captain rides the same swell and recoil as the ship. -->
+                  <g class="captain" transform="translate(154 242) scale(1.18)">
+                    <path
+                      d="M-5 33L-10 48H-17M6 32L12 50H18"
+                      stroke="#24202a"
+                      stroke-linecap="round"
+                      stroke-width="9"
+                      fill="none"
+                    />
+                    <path
+                      d="M-12 18L-21 27L-13 34M10 19L22 24L32 10"
+                      fill="none"
+                      stroke="#182036"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M-14 38L-11 13H12L16 39L4 36L1 30L-4 37Z"
+                      fill="#193853"
+                      stroke="#151b29"
+                      stroke-width="2"
+                    />
+                    <path fill="#fff3cd" d="M-5 14H7L1 28Z" />
+                    <path d="M-13 30L13 28" stroke="#ed4b32" stroke-width="6" />
+                    <path
+                      d="M-10 16L-3 27M11 16L5 26"
+                      stroke="#ffbf51"
+                      stroke-width="2"
+                    />
+                    <circle cx="-14" cy="32" r="4" fill="var(--skin)" />
+                    <use href="#developer" />
+                    <path
+                      fill="#e44838"
+                      d="M-16-12L-26-6L-19-5L-25 4L-12-5L16-8L13-15Z"
+                    />
+                    <path
+                      fill="#142339"
+                      stroke="#efb95b"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      d="M-17-10L-24-24L-13-20Q-1-42 12-22L24-26L17-12Z"
+                    />
+                    <path
+                      fill="#fff2ca"
+                      d="M0-29L2-24L7-23L2-21L0-16L-2-21L-7-23L-2-24Z"
+                    />
+                    <g class="cutlass">
+                      <path
+                        d="M32 6Q60-16 62-48Q68-14 39 10Z"
+                        fill="#c6ecff"
+                        stroke="#223347"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M38 5Q60-15 62-37"
+                        fill="none"
+                        stroke="white"
+                        stroke-width="2.5"
+                      />
+                      <path d="M27 18L38 4" stroke="#543326" stroke-width="5" />
+                      <path
+                        d="M29-1Q56 17 28 19"
+                        stroke="#ffbd36"
+                        stroke-width="4"
+                        fill="none"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="32"
+                        cy="10"
+                        r="5"
+                        fill="var(--skin)"
+                        stroke="#412626"
+                        stroke-width="1.5"
+                      />
+                    </g>
+                  </g>
                   <use href="#gun" transform="translate(335 281) rotate(-42)" />
                 </g>
               </g>

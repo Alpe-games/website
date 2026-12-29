@@ -818,3 +818,63 @@ a:hover {
     scroll-behavior: smooth;
   }
 }
+
+.brewer,
+.captain {
+  --skin: #ffbf88;
+}
+.sip-head {
+  transform-origin: 0 12px;
+}
+.tankard {
+  transform-origin: 13px 27px;
+}
+.cutlass {
+  transform-origin: 32px 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tankard {
+    animation: drink 6s ease-in-out infinite;
+  }
+  .sip-head {
+    animation: tilt 6s ease-in-out infinite;
+  }
+  .cutlass {
+    animation: salute 4.4s ease-in-out infinite;
+  }
+}
+@keyframes drink {
+  0%,
+  19%,
+  65%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35%,
+  49% {
+    transform: translate(-2px, 4px) rotate(-44deg);
+  }
+}
+@keyframes tilt {
+  0%,
+  26%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  37%,
+  49% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes salute {
+  0%,
+  48%,
+  100% {
+    transform: rotate(5deg);
+  }
+  62%,
+  74% {
+    transform: rotate(-32deg);
+  }
+}
