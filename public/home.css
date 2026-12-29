@@ -666,7 +666,7 @@ a:hover {
   }
   @keyframes curl {
     to {
-      stroke-dashoffset: 174;
+      stroke-dashoffset: -174;
     }
   }
 }
