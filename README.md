@@ -6,7 +6,7 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 
 `node scripts/build.mjs` is the only build step (Vercel runs it on every deploy). It finds every HTML page in `public/` and fails if a page is neither indexable with a `<link rel="canonical">` matching its URL, nor explicitly hidden with `<meta name="robots" content="noindex">`. Then it writes `public/sitemap.xml` (generated, not committed). So a new page can't silently miss the sitemap, and a wrong canonical can't ship.
 
-- `node --test scripts/build.test.mjs` runs its tests.
+- `node --test scripts/*.test.mjs` checks the build and the Wildertide route.
 - `node scripts/build.mjs --pages` prints the page list as JSON (used by CI).
 
 ## Files in `public/`
@@ -15,10 +15,10 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 | --- | --- |
 | `index.html`, `home.css`, `home.js` | Animated Alpine home. The scene follows the system colour scheme until the visitor chooses day or night. The choice is saved locally as `alpe-theme`. Reduced motion skips the intro and ambient motion. |
 | `brand/` | Home-specific favicon, app icons, manifest and social preview. The other pages keep their existing assets. |
-| `wildertide/` | Game overview at `/wildertide`, linked from the blog |
+| `wildertide/` | Wildertide at `/wildertide`, linked from the blog. The four sections use local CSS, sea motion, coin geometry and inspection controls. The home call to action remains disabled. |
 | `blog/` | Studio blog index and individual entries. Each post has a directory with its own `index.html`. The first entry, `/blog/learning-to-read-the-sea`, includes a silent film with captions and a text alternative. The optional `player.js` keeps controls below the footage. |
-| `studio.css`, `media/wildertide/` | Shared light and dark styling for the blog and game pages, plus locally served game artwork and footage |
-| `fonts/` | Inter variable font, self-hosted (SIL Open Font License, see `OFL.txt`) |
+| `studio.css`, `media/wildertide/` | Blog styling, local game artwork and footage. The Wildertide page uses its own stylesheet and responsive WebP delivery copies. Its coin geometry loads on demand. |
+| `fonts/` | Self-hosted Inter, plus Source Sans 3 and Source Serif 4 in `fonts/wildertide/`. Each family includes its SIL Open Font License. |
 | `favicon.svg`, `favicon.ico` | Browser tab icons; the SVG switches colours in dark mode |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Home-screen icons |
 | `og-image.png` | 1200×630 preview image shown when the link is shared on X, Discord, Reddit, etc. |

@@ -7,13 +7,13 @@
   <meta name="description" content="Take the helm of a patched-up ship and outmanoeuvre rival captains in Wildertide, a pirate adventure in development at Alpe Games.">
   <link rel="canonical" href="https://alpe.games/wildertide">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/media/wildertide/sea.webp" as="image">
+  <link rel="preload" href="/fonts/wildertide/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13223F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#10343d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpe Games">
   <meta property="og:title" content="Wildertide — Alpe Games">
@@ -25,7 +25,10 @@
   <meta property="og:image:alt" content="A ship on the open sea in Wildertide">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@alpegames">
-  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/fonts/wildertide/fonts.css">
+  <link rel="stylesheet" href="/wildertide/site.css">
+  <script defer src="/wildertide/motion.js"></script>
+  <script defer src="/wildertide/inspect.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,47 +46,87 @@
     }
   }
   </script>
+  <noscript><style>img[data-src]{display:none}</style></noscript>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap">
-    <a class="brand" href="/" aria-label="Alpe Games home"><img src="/favicon.svg" width="40" height="37" alt="">alpe<span>games</span></a>
-    <nav aria-label="Main">
-      <a href="/wildertide" aria-current="page">Wildertide</a>
-      <a href="/blog">Blog</a>
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-    <div class="hero">
-      <img src="/media/wildertide/horizon.jpg" alt="A small sloop heads towards the horizon" width="1600" height="900" fetchpriority="high">
-      <h1>Wildertide</h1>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<canvas id="ocean" aria-hidden="true"></canvas>
+<button hidden id="motion" type="button" aria-label="Pause motion">Ⅱ</button>
+<nav aria-label="Story"><a href="#top">Wildertide</a><a href="#the-game">The game</a><a href="#captains-log">Captain’s log</a></nav>
+<section id="opening">
+<h1><img fetchpriority="high" sizes="(orientation:landscape) and (max-height:540px) 38vw, (orientation:portrait) 85vw, min(34vw,61svh,790px)" srcset="/media/wildertide/logo-768.webp 768w, /media/wildertide/logo.webp 1536w" src="/media/wildertide/logo.webp" width="1536" height="1024" alt="Wildertide"></h1>
+<small>Pirate adventure · In development</small>
+<h2>You should have listened to the crew.</h2>
+<p>Five sailors told you to leave the treasure buried. You dug it up.</p>
+<a href="#the-game">Open the chest <span aria-hidden="true">↓</span></a>
+</section>
+</header>
+<main id="main" tabindex="-1">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs><filter id="paper" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+  <!-- Reveal the page above the shadow range. Original RGB stays intact. -->
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -12.75 0 10.9 0"/>
+</filter></defs>
+</svg>
+<section id="the-game" aria-labelledby="discovery" tabindex="-1">
+<div class="find">
+  <button id="look" aria-haspopup="dialog" disabled type="button">
+    <img alt="An enormous open sea chest containing just one copper coin" sizes="(orientation:landscape) and (max-height:540px) min(36vw,58svh), (max-width:760px) min(67vw,32svh), min(43vw,55svh,560px)" srcset="/media/wildertide/chest-640.webp 640w, /media/wildertide/chest.webp 1254w" src="/media/wildertide/chest.webp" width="1254" height="1254">
+    <span>Inspect the coin <b aria-hidden="true">↗</b></span>
+  </button>
+  <div class="account">
+    <small>The spoils</small>
+    <h2 id="discovery">One coin.<br><span>Fine haul, Captain.</span></h2>
+    <p>Six pirates. For once, nobody wants their share.</p>
+    <details><summary>Ask the crew</summary><p>“You’re the captain. We insist.”</p></details>
+  </div>
+</div>
+<div class="passage">
+  <p id="wind">Then the wind picked up.</p>
+  <a href="#helm">Take the helm <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<section id="helm" aria-labelledby="command" tabindex="-1">
+  <div class="order">
+    <small>At the helm</small>
+    <h2 id="command">Try not to<br><span>sink us.</span></h2>
+    <p>Now you’re the captain of a pirate ship. Read the swell, watch a rival line up a broadside and cut across their bow before they fire.</p>
+  </div>
+  <div class="breaker"><img width="1254" height="1254" sizes="(orientation:landscape) and (max-height:540px) 52vw, (max-width:900px) 100vw, max(57vw,100svh)" data-srcset="/media/wildertide/swell-896.webp 896w, /media/wildertide/swell.webp 1254w" data-src="/media/wildertide/swell.webp" alt="The sloop cuts through a curling breaker as a rival turns broadside on the horizon.">
+      <noscript><img loading="lazy" width="1254" height="1254" src="/media/wildertide/swell.webp" alt="The sloop cuts through a curling breaker as a rival turns broadside on the horizon."></noscript></div>
+  <a href="#captains-log">Read the captain’s log <span aria-hidden="true">↓</span></a>
+</section>
+<section id="captains-log" aria-labelledby="log-title" tabindex="-1">
+  <div class="log-page">
+    <div class="log-heading">
+      <span>Captain’s log</span>
+      <i aria-hidden="true"></i>
+      <small>Next entry</small>
     </div>
-
-    <section class="pitch">
-      <div>
-        <span class="label">Pirate adventure · In development</span>
-        <h2>A ship, a crew and a very large X.</h2>
+    <div class="journal">
+    <div class="log-copy">
+      <h2 id="log-title">So much for <span>fair winds.</span></h2>
+      <div class="log-note">
+        <small>Planned tech demo</small>
+        <p>We’ll follow the same stretch of sea from daylight into night. Watch the clouds roll in and the swell build as a squall passes.</p>
+        <p>How will you read the swell after dark?</p>
       </div>
-      <div>
-        <p>Uncle Jeff promised you a pirate’s fortune. So far, you’ve inherited a patched-up ship, five old sea dogs and a conspicuous mark in the sand. The crew would rather you didn’t dig.</p>
-        <p>Wildertide is a pirate adventure played from the helm. Watch a rival line up a broadside, cut across their bow and bring your own guns to bear. What happens when the sea has other plans?</p>
-      </div>
-    </section>
-
-    <a class="story" href="/blog/learning-to-read-the-sea">
-      <img src="/media/wildertide/sailing.jpg" alt="" width="1600" height="900" loading="lazy">
-      <div>
-        <span class="label">Wildertide · Development diary</span>
-        <h2>Learning to Read the Sea</h2>
-        <p>Our waves looked rough. So why did the sea still feel flat at the helm? Watch our first wooden boat give way to a sloop on a changing swell.</p>
-        <span class="more">Read the story</span>
-      </div>
-    </a>
-  </main>
-  <footer class="wrap">
-    <span>© 2026 Alpe</span>
-    <a href="mailto:hello@alpe.games">hello@alpe.games</a>
-    <a href="/privacy">Privacy</a>
-  </footer>
+    </div>
+    <div class="sketch"><img width="1536" height="1024" sizes="(orientation:landscape) and (max-height:540px) 76vw, (max-width:880px) 190vw, min(98vw,1440px)" data-srcset="/media/wildertide/logbook-1024.webp 1024w, /media/wildertide/logbook.webp 1536w" data-src="/media/wildertide/logbook.webp" alt="A pencil sketch shows a squall and a chicken wedged inside a cannon. A handwritten “wtf??” points to its beak.">
+      <noscript><img loading="lazy" width="1536" height="1024" src="/media/wildertide/logbook.webp" alt="A pencil sketch shows a squall and a chicken wedged inside a cannon. A handwritten “wtf??” points to its beak."></noscript></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a href="/#game">Alpe Games ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="inspect" aria-labelledby="token">
+ <button class="close" type="button" aria-label="Close inspection">×</button>
+ <small>Wildertide</small>
+ <h2 id="token">One coin.</h2>
+ <canvas width="680" height="680" tabindex="0" aria-label="Pierced copper coin. Drag or use arrow keys to turn it. Home resets the view."></canvas>
+ <p id="gesture">Drag to rotate, or use the arrows.</p>
+ <div class="tools"><button class="left" aria-label="Turn left">←</button><button class="reset">Reset view</button><button class="right" aria-label="Turn right">→</button></div>
+</dialog>
 </body>
 </html>
