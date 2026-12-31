@@ -127,3 +127,37 @@ test("The opening keeps the chest available without starting the ship or log", (
     assert.ok(tags(page, "img").some(img => img.src === image["data-src"]));
   }
 });
+
+const entryPath = "/wildertide/captains-log/a-day-at-sea";
+const entry = read(entryPath.slice(1) + "/index.html");
+const media = "/media/wildertide/day-at-sea/";
+
+test("Captain’s log links to the film without fetching its media on the landing page", () => {
+  assert.ok(tags(page, "a").some(a => a.href === entryPath));
+  assert.ok(!page.includes(media));
+  assert.doesNotMatch(page, /Planned tech demo|Next entry/);
+  assert.ok(tags(entry, "a").some(a => a.href === "/wildertide#captains-log"));
+  assert.match(entry, /<video\b[^>]*\bcontrols\b/);
+  assert.doesNotMatch(entry, /<video\b[^>]*\b(?:muted|autoplay)\b/);
+  const [film] = tags(entry, "video");
+  assert.equal(film.preload, "none");
+  localResource(film.poster, route);
+  assert.equal(tags(entry, "source")[0].src, media + "film.mp4");
+  localResource(media + "film.mp4", route);
+  const [track] = tags(entry, "track");
+  assert.equal(track.kind, "captions");
+  assert.match(read(localResource(track.src, route).pathname.slice(1)), /^WEBVTT/);
+  assert.ok(entry.includes("Music and sea ambience generated with OpenAI Sound, edited and mixed for Wildertide by Alpe Games."));
+});
+
+test("All 17 stills have lightweight previews and full-size links without JavaScript", () => {
+  const links = tags(entry, "a").map(a => a.href);
+  const images = tags(entry, "img");
+  for (let i = 1; i <= 17; i++) {
+    const base = media + String(i).padStart(2, "0");
+    assert.ok(links.includes(base + ".webp"));
+    assert.ok(images.some(img => img.src === base + "-800.webp" && img.loading === "lazy"));
+    localResource(base + ".webp", route);
+    localResource(base + "-800.webp", route);
+  }
+});

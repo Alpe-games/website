@@ -292,16 +292,16 @@ body:has(#inspect[open]){overflow:hidden}
 .log-heading i::before{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;background:#dd9869;transform:rotate(45deg)}
 .log-page{padding:1.6rem 0 0;justify-content:center;align-items:center}
 .log-heading{width:min(86vw,78rem);flex-wrap:wrap}
-.log-heading small{color:#f3e8d2}
 .journal{position:relative;width:min(98vw,calc(150svh - 14rem),90rem);container-type:inline-size}
 .sketch img{width:100%;height:auto;display:block}
 .log-copy{position:absolute;z-index:1;left:11%;width:33%;top:50%;transform:translateY(-50%);color:#10343d}
 #captains-log h2{margin:0;font-size:4.7cqw;line-height:1.01;letter-spacing:-.055em;max-width:none;text-wrap:initial}
 #log-title span{display:block}
 .log-note{font-size:2cqw;line-height:1.37;margin-top:1.8cqw}
-#captains-log .log-note small{font-size:1.38cqw;display:block;margin-bottom:1.4em;color:#884024}
+#captains-log .log-note small{font-size:1.38cqw;display:block;margin-bottom:.55em;color:#884024}
 .log-note p{margin:0}
-.log-note p+p{margin-top:.85em;font:600 1.06em/1.23 "Source Serif 4",serif;letter-spacing:-.024em}
+.log-cta{--ink:#884024;display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-weight:700}
+.log-copy .log-cta{margin-top:.28em}
 footer{background:#09252e;padding:0 max(6.7vw,(100vw - 106rem)/2);min-height:4.5rem}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;gap:.5em}
 footer a:hover{text-decoration:underline}
@@ -312,6 +312,7 @@ footer a:hover{text-decoration:underline}
  .log-copy{position:static;transform:none;width:86%;margin:auto;color:inherit;overflow-wrap:anywhere}
  #captains-log h2{font-size:clamp(2rem,11cqw,3.8rem)}
  .log-note{font-size:clamp(1rem,4.7cqw,1.3rem);margin-top:1rem}
+ .log-cta{--ink:#dd9869}
  #captains-log .log-note small{font-size:.84rem;margin-bottom:.6em;color:#dd9869}
  .sketch{overflow:hidden}
  .sketch img{width:190%;margin-left:-90%}

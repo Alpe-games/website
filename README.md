@@ -15,7 +15,7 @@ Site for Alpe, a tiny independent game studio. Plain static HTML, no dependencie
 | --- | --- |
 | `index.html`, `home.css`, `home.js` | Animated Alpine home. The scene follows the system colour scheme until the visitor chooses day or night. The choice is saved locally as `alpe-theme`. Reduced motion skips the intro and ambient motion. |
 | `brand/` | Home-specific favicon, app icons, manifest and social preview. The other pages keep their existing assets. |
-| `wildertide/` | Wildertide at `/wildertide`, linked from the blog. The four sections use local CSS, sea motion, coin geometry and inspection controls. The home call to action remains disabled. |
+| `wildertide/` | Wildertide at `/wildertide`, linked from the blog. The four sections use local CSS, sea motion, coin geometry and inspection controls. The home call to action remains disabled. The Captain’s log links to `/wildertide/captains-log/a-day-at-sea`, with a one-minute film, English captions and 17 stills. Only the entry loads gallery previews. Full images and the video load on demand. |
 | `blog/` | Studio blog index and individual entries. Each post has a directory with its own `index.html`. The first entry, `/blog/learning-to-read-the-sea`, includes a silent film with captions and a text alternative. The optional `player.js` keeps controls below the footage. |
 | `studio.css`, `media/wildertide/` | Blog styling, local game artwork and footage. The Wildertide page uses its own stylesheet and responsive WebP delivery copies. Its coin geometry loads on demand. |
 | `fonts/` | Self-hosted Inter, plus Source Sans 3 and Source Serif 4 in `fonts/wildertide/`. Each family includes its SIL Open Font License. |
