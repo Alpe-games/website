@@ -119,7 +119,7 @@ test("The opening keeps the chest available without starting the ship or log", (
   const chest = images.find(image => image.src?.endsWith("/chest.webp"));
   assert.ok(chest?.srcset);
   assert.notEqual(chest.loading, "lazy");
-  for (const name of ["swell-353", "logbook"]) {
+  for (const name of ["swell-364", "logbook"]) {
     const image = images.find(img => img["data-src"]?.endsWith("/" + name + ".webp"));
     assert.ok(image?.["data-srcset"]);
     assert.ok(!image.src && !image.srcset);
