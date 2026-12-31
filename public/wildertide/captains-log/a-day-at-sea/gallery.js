@@ -19,3 +19,19 @@ if (typeof viewer.showModal === 'function') {
 
   viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
 }
+
+const film = document.querySelector('.film video');
+for (const cue of document.querySelectorAll('.cue a')) {
+  cue.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    event.preventDefault();
+    film.currentTime = Number(cue.hash.slice(3));
+    film.focus({ preventScroll: true });
+    film.scrollIntoView({ block: 'center' });
+    film.play().catch(() => {
+      // The native controls remain available if playback requires another tap.
+    });
+  });
+}

@@ -115,17 +115,32 @@ h1 {
   text-wrap: pretty;
 }
 
+.notes,
 .stills {
   padding-block: clamp(1.3rem, 3vw, 2.4rem) clamp(1.7rem, 5vw, 4rem);
   border-top: 1px solid var(--line);
 }
 
+.notes h2,
 .stills h2 {
   margin: 0 0 1rem;
   font-size: clamp(1.85rem, 4vw, 2.7rem);
   line-height: 1.1;
   letter-spacing: -.035em;
 }
+
+.notes p { max-width: 65ch; margin: 0; text-wrap: pretty; }
+.cue { margin-top: 1.4rem; }
+.cue h3 { margin: 0 0 .4rem; font-size: clamp(1.2rem, 2.3vw, 1.5rem); line-height: 1.25; }
+.cue a { display: inline-flex; gap: .8rem; align-items: baseline; padding-block: .4rem; }
+.cue time { color: var(--copper); font: 600 1rem/1.5 "Source Sans 3", sans-serif; font-variant-numeric: tabular-nums; }
+@media (min-width: 55rem) {
+  .notes { display: grid; grid-template-columns: 1fr 1.65fr; column-gap: 6%; align-content: start; }
+  .notes-intro { grid-column: 1; grid-row: 1 / 4; }
+  .cue { grid-column: 2; }
+  .notes-intro + .cue { margin-top: 0; }
+}
+.film video { scroll-margin-block: 1rem; }
 
 .stills h3 {
   margin: 1.6rem 0 .75rem;
