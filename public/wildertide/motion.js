@@ -246,6 +246,8 @@ sync();resize()
   const observer = new IntersectionObserver(entries => {
    for (const entry of entries) {
     if (entry.intersectionRatio < .15) continue
+    // A direct journal link can bring the helm into view from below.
+    if (entry.target === helm) reveal(helm)
     reveal(next.get(entry.target))
     observer.unobserve(entry.target)
    }

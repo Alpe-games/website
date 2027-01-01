@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
-  --sea: #10343d;
-  --deep: #09252e;
+  --sea: #492333;
+  --deep: #27131e;
   --paper: #f3e8d2;
-  --copper: #dd9869;
-  --line: #dd986968;
+  --copper: #e5b568;
+  --line: #e5b56868;
   --serif: "Source Serif 4", Georgia, serif;
 }
 
@@ -12,7 +12,7 @@
 
 body {
   margin: 0;
-  background: linear-gradient(165deg, #173e48, var(--sea) 33rem, var(--deep) 72rem);
+  background: linear-gradient(165deg, #602337, var(--sea) 33rem, var(--deep) 72rem);
   color: var(--paper);
   font: 1.125rem/1.5 "Source Sans 3", system-ui, sans-serif;
 }
@@ -192,7 +192,7 @@ dialog {
   color: var(--paper);
 }
 
-dialog::backdrop { background: #041319ed; }
+dialog::backdrop { background: #180b12ed; }
 
 .viewer-heading {
   display: flex;
@@ -237,3 +237,5 @@ dialog img {
   .film video { width: min(100%, calc(79svh * 16 / 9)); margin-inline: auto; }
   .film figcaption { text-align: center; }
 }
+nav .wordmark,.cue time{color:var(--copper)}
+.still:hover span{color:var(--copper)}
